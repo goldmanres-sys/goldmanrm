@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldman Resources &amp; Management | Eco takeaway packaging</title>
+<meta name="author" content="Goldman Resources &amp; Management">
+<meta name="description" content="Goldman: plastic-free molded pulp cup carriers, food trays and punnets made in Malaysia. Trial orders from 50 pieces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a business landing page, confident and practical
+   IDEA a printed kraft shipping carton: brown board, stamped black lettering, green eco stamp
+   PICTURE a large top-down drawing of a 4-cup pulp carrier holding drinks
+   COLOUR kraft brown band, white ground, carton black ink, leaf green accent
+   TYPE Archivo wide heavy for display, Inter for text
+   LAYOUT laptop: title and offer left, carrier drawing right in the kraft band; phone: title, drawing, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110d);--ink:light-dark(#1d140c,#f3ebe0);--soft:light-dark(#5b4a3a,#c9b9a6);--kraft:light-dark(#c49a6c,#6b4b2d);--kraft2:light-dark(#b0855a,#583d24);--kraftInk:light-dark(#1d140c,#fbf3e7);--green:light-dark(#1f7a3a,#58c27a);--panel:light-dark(#f6efe6,#1f1913);--line:light-dark(#e3d6c5,#3a2f25)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial Black,sans-serif;font-stretch:115%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));background:var(--kraft);color:var(--kraftInk)}
+.logo{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--green)}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--kraft);color:var(--kraftInk);padding-top:12px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:900;margin-bottom:18px}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:34em}
+.stamp{display:inline-block;border:2px solid currentColor;padding:4px 10px;font-weight:600;font-size:14px;margin-bottom:18px;transform:rotate(-2deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:2px solid var(--kraftInk);background:var(--kraftInk);color:var(--kraft);cursor:pointer;font:600 16px Inter,sans-serif}
+.btn.alt{background:transparent;color:var(--kraftInk)}
+.btn:hover{filter:brightness(1.15)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;border-top:2px solid var(--kraftInk);padding-top:16px}
+.facts b{display:block;font-family:Archivo,sans-serif;font-stretch:115%;font-size:clamp(24px,3vw,32px);font-weight:800;white-space:nowrap}
+.facts span{font-size:14px}
+.fig{position:relative;min-height:440px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.card svg{width:100%;height:120px;display:block;margin-bottom:14px}
+.card{padding-top:174px}
+.card>svg{position:absolute;top:17px;left:0}
+.card p{color:var(--soft);font-size:15px}
+.tag{font-size:14px;font-weight:600;color:var(--green)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.list li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--green)}
+.list b{display:block}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.who span{border:1px solid var(--line);padding:8px 14px;background:var(--panel);font-size:15px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px}
+.certs div{border:2px solid var(--ink);padding:14px;font-family:Archivo,sans-serif;font-stretch:110%;font-weight:800;font-size:18px;text-align:center}
+.export{background:var(--kraft2);color:var(--kraftInk)}
+.ports{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.ports div{border-top:2px solid var(--kraftInk);padding-top:10px}
+.ports b{display:block;font-size:18px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px}
+.full{grid-column:1/-1}
+.scroll{overflow-x:auto}
+.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.spec th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:10px 8px}
+.spec td{border-bottom:1px solid var(--line);padding:10px 8px}
+.spec td:first-child{font-weight:700;white-space:nowrap}
+.card{position:relative}
+.card img{position:absolute;top:0;left:0;width:100%;height:154px;object-fit:cover;background:#fff}
+.range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.ritem{background:var(--bg);border:1px solid var(--line)}
+.ritem img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
+.ritem>div{padding:14px 16px 16px}
+.ritem h3{font-size:18px}
+.ritem p{color:var(--soft);font-size:14px;margin:0}
+.ritem .code{font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px}
+@media(max-width:900px){.range{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.range{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gallery figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.spec{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-weight:400;font-size:14px;align-items:start}
+.chk input{width:18px;height:18px;margin:2px 0 0;padding:0}
+.legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.legal h3{margin-top:18px}
+.legal p,.legal li{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.legal{grid-template-columns:minmax(0,1fr)}}
+.ok{background:var(--panel);border-left:4px solid var(--green);padding:16px;margin-top:14px}
+footer{background:#1d140c;color:#f3ebe0}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer small{display:block;color:#bfae99;margin-top:24px;font-size:13px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px;order:0}form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid4{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.steam{animation:rise 3s ease-in-out infinite}@keyframes rise{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:.9}}}
+</style>
+
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top">GOLD<span>MAN</span></a>
+  <ul><li><a href="#products">Carriers</a></li><li><a href="#range">Full range</a></li><li><a href="#why">Why Goldman</a></li><li><a href="#export">Export</a></li><li><a href="#sample">Free sample</a></li><li><a href="#terms">Terms</a></li></ul>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="stamp">Eco food packaging. Made in Malaysia. Shipped worldwide.</div>
+      <h1>Eco takeaway packaging, priced to compete with plastic.</h1>
+      <p class="lead">Goldman supplies cup carriers, paper cups, kraft boxes, molded fibre containers, wooden cutlery and aluminium trays to cafes, restaurants, caterers, growers and importers in Malaysia and around the world.</p>
+      <div class="btns"><a class="btn" href="#sample">Get a free sample</a><a class="btn alt" href="#range">See the full range</a></div>
+      <div class="facts">
+        <div><b>15</b><span>product ranges, one supplier</span></div>
+        <div><b>50 pcs</b><span>minimum trial order on carriers</span></div>
+        <div><b>FOB</b><span>mixed containers to any port</span></div>
+      </div>
+    </div>
+    <div class="fig" aria-label="Drawing of a four-cup pulp carrier holding three drinks"><svg id="hero" role="img"></svg></div>
+  </div>
+</header>
+
+<section class="band" id="products">
+  <div class="wrap">
+    <h2>Cup carriers and pulp trays</h2>
+    <p class="lead" style="color:var(--soft)">Our core range: firm, grease-resistant molded pulp from 100% recycled paper, made in an FSSC 22000 and BRCGS certified factory, from 50 pieces and up to 1 million pieces within 30 days of your PO.</p>
+    <div class="grid4" id="prods"></div>
+    <h3 style="margin-top:36px">Range and specifications</h3>
+    <div class="scroll"><table class="spec stack" id="spec"><thead><tr><th>SKU</th><th>Product</th><th>Size (L x W x H mm)</th><th>Weight</th><th>Best for</th></tr></thead><tbody></tbody></table></div>
+    <p style="color:var(--soft);font-size:14px;margin-top:10px">All items brown, 100% recycled paper pulp. Tolerance about ±2 to 3 mm and ±2 to 4 g. Fits most 8 to 22 oz cups; send us your cup size and we'll confirm the fit.</p>
+  </div>
+</section>
+
+<section class="band" id="range" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Everything else your counter needs</h2>
+    <p class="lead" style="color:var(--soft)">Paper, kraft, molded fibre, wood and aluminium: one supplier for the whole takeaway order, one invoice, and mixed container loads for importers.</p>
+    <div class="range" id="rangeGrid"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Made for real service</h2>
+    <div class="gallery">
+      <figure><img src="photos/life-coffee.jpg" alt="Four coffees in a 4-cup pulp carrier"><figcaption>4-cup carrier, cafe takeaway</figcaption></figure>
+      <figure><img src="photos/life-meal.jpg" alt="Burgers and two drinks on a food and cup tray"><figcaption>Food and 2-cup tray, meal combos</figcaption></figure>
+      <figure><img src="photos/life-punnet.jpg" alt="Strawberries in a pulp punnet"><figcaption>Produce punnet, fresh fruit</figcaption></figure>
+      <figure><img src="photos/life-cafe.jpg" alt="Coffees in a 2-cup carrier on a cafe counter"><figcaption>2-cup carrier, counter pickup</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" style="background:var(--panel)">
+  <div class="wrap two">
+    <div>
+      <h2>Why F&amp;B owners switch to Goldman</h2>
+      <p style="color:var(--soft)">Many outlets still pay for imported plastic or pulp. Ours is made here, priced for volume, and ready for the plastic rules spreading across Malaysian states.</p>
+      <div class="who"><span>Coffee chains</span><span>Bubble tea</span><span>Fast food</span><span>Cloud kitchens</span><span>Convenience stores</span><span>Mushroom and fruit farms</span><span>Hotels and resorts</span><span>Packaging wholesalers</span></div>
+    </div>
+    <ul class="list">
+      <li><div><b>Priced to compete with plastic</b>Factory-direct pricing with lower rates as your volume grows.</div></li>
+      <li><div><b>Start small</b>Trial orders from just 50 pieces, so every outlet can test before switching.</div></li>
+      <li><div><b>Reliable supply</b>Up to 1 million pieces within 30 days of your PO, with no import delays.</div></li>
+      <li><div><b>Plastic-free</b>Cup carriers, trays and punnets are made from 100% recycled paper fibre, with no plastic.</div></li>
+      <li><div><b>Made in a certified factory</b>Our molded pulp range is made in a factory certified to ISO 9001, FSSC 22000 and BRCGS. Certificate copies are available to buyers on request.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Made in a certified factory</h2>
+    <p style="color:var(--soft)">Applies to our molded pulp cup carriers, trays and punnets. Certification details for other ranges are given with each quotation.</p>
+    <div class="certs"><div>ISO 9001</div><div>FSSC 22000</div><div>BRCGS</div></div>
+  </div>
+</section>
+
+<section class="band export" id="export">
+  <div class="wrap two">
+    <div>
+      <h2>Global supply, quoted FOB.</h2>
+      <p>Goldman ships full and mixed container loads from Port Klang, Penang and Johor to importers, foodservice distributors, chain franchisees and airline and hotel caterers. Combine carriers, cups, boxes and containers in one container. Send your list and destination port for a quote within 24 hours.</p>
+    </div>
+    <div class="ports">
+      <div><b>ASEAN</b>Singapore, Indonesia, Philippines, Vietnam, Thailand, Brunei</div>
+      <div><b>Gulf</b>UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain</div>
+      <div><b>South Asia and islands</b>Maldives, Sri Lanka, Mauritius, Seychelles</div>
+      <div><b>Australia and NZ</b>Eco packaging distributors and cafe groups</div>
+      <div><b>Africa</b>Kenya, Tanzania, Nigeria, South Africa importers</div>
+      <div><b>UK and Europe</b>Eco packaging wholesalers</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sample">
+  <div class="wrap two">
+    <div>
+      <h2>Free sample pack</h2>
+      <p style="color:var(--soft)">Tell us what you serve and we'll send carriers or trays that fit, plus a quote for your volume. Orders confirmed by 24 December 2026 keep the quoted price until 30 June 2027.</p>
+    </div>
+    <div>
+      <form id="f">
+        <label>Your name<input id="n" required autocomplete="name"></label>
+        <label>Business name<input id="b" required autocomplete="organization"></label>
+        <label>Phone or WhatsApp<input id="p" required type="tel" autocomplete="tel"></label>
+        <label>Email<input id="e" type="email" autocomplete="email"></label>
+        <label>Product<select id="pr"><option>Cup carriers</option><option>Food and cup tray</option><option>Produce punnet</option><option>Paper cups, sleeves and lids</option><option>Kraft boxes, bowls and bags</option><option>Molded fibre containers, bowls and plates</option><option>Wooden cutlery</option><option>Aluminium containers</option><option>Mixed container for export</option><option>Not sure yet</option></select></label>
+        <label>Pieces per month<select id="q"><option>Under 1,000</option><option>1,000 to 20,000</option><option>20,000 to 100,000</option><option>Over 100,000 or container</option></select></label>
+        <label class="full">Country and city<input id="c" autocomplete="address-level2"></label>
+        <label class="full chk"><input type="checkbox" id="pd" required><span>I agree that Goldman may use these details to send my sample and quotation, as set out in the <a href="#privacy">Privacy Notice</a>. / Saya bersetuju dengan <a href="#privacy">Notis Privasi</a>.</span></label>
+        <label class="full chk"><input type="checkbox" id="mk"><span>Send me occasional offers and new products (optional, unsubscribe anytime). / Hantar tawaran kepada saya (pilihan).</span></label>
+        <button class="btn full" type="submit" style="justify-content:center">Request my free sample</button>
+      </form>
+      <div class="ok" id="ok" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="terms" style="background:var(--panel)">
+  <div class="wrap legal">
+    <div>
+      <h2>Terms of sale</h2>
+      <p><b>Seller:</b> Goldman Resources &amp; Management (Reg. No. 202503306841 (003793119-T)), No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah, Malaysia. Tel/WhatsApp +60 16-474 1930, goldmanres@gmail.com.</p>
+      <ul>
+        <li><b>Prices:</b> in Ringgit Malaysia (RM). Trial packs from RM0.25 per piece; volume and export prices are given in a written quotation, which states the total price, any taxes, delivery charges and validity before you order.</li>
+        <li><b>Orders and payment:</b> an order is confirmed when you accept our quotation. Payment by bank transfer; large and export orders need a deposit stated in the quotation.</li>
+        <li><b>Delivery:</b> courier or lorry within Malaysia, with the delivery date in the quotation. Export orders are FOB a Malaysian port; freight and import duties are the buyer's responsibility.</li>
+        <li><b>Product details:</b> sizes and weights shown are typical, with small tolerances. Please confirm cup fit with a free sample before bulk orders.</li>
+        <li><b>Returns:</b> tell us within 7 days of delivery if goods are damaged, wrong or not as described, and we will replace them or refund you. This does not affect your rights under Malaysian consumer law.</li>
+        <li><b>Complaints:</b> WhatsApp or email us; we reply within 2 working days.</li>
+      </ul>
+    </div>
+    <div id="privacy">
+      <h2>Privacy Notice / Notis Privasi</h2>
+      <p>Goldman Resources &amp; Management collects the name, business, phone, email, location and order details you give us, to send samples and quotations, process orders and, only if you agree, send offers. We share them only with couriers delivering your order and our suppliers where needed to fulfil it. Giving these details is voluntary, but we cannot send a sample or quote without them. You may ask to access, correct or delete your data, or stop marketing at any time, by contacting goldmanres@gmail.com or +60 16-474 1930. Requests in WhatsApp may be handled by Meta as part of that service.</p>
+      <p lang="ms">Goldman Resources &amp; Management mengumpul nama, perniagaan, telefon, emel, lokasi dan butiran pesanan yang anda berikan, untuk menghantar sampel dan sebut harga, memproses pesanan dan, hanya jika anda bersetuju, menghantar tawaran. Kami hanya berkongsi maklumat ini dengan kurier dan pembekal untuk melaksanakan pesanan anda. Pemberian maklumat adalah sukarela, tetapi kami tidak dapat menghantar sampel atau sebut harga tanpanya. Anda boleh meminta akses, pembetulan atau pemadaman data, atau berhenti menerima tawaran pada bila-bila masa melalui goldmanres@gmail.com atau +60 16-474 1930.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><div class="logo" style="color:#f3ebe0">GOLD<span>MAN</span></div><p style="margin-top:10px">Eco food packaging for food and drink. Made in Malaysia.</p><p style="font-size:14px;color:#bfae99">Goldman Resources &amp; Management<br>Reg. No. 202503306841 (003793119-T)<br>No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah, Malaysia</p></div>
+    <div><b>Contact</b><p>WhatsApp or call: <a href="https://wa.me/60164741930">+60 16-474 1930</a><br>Email: <a href="mailto:goldmanres@gmail.com">goldmanres@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/goldmanresources/">@goldmanresources</a></p></div>
+    <div><b>Hours</b><p>Monday to Friday, 9am to 6pm (Malaysia time)<br>Quotes within 24 hours</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+ {n:"4-cup carrier",t:"Coffee, tea and juice runs",d:"Holds four regular or large cups firmly for delivery and takeaway.",k:4},
+ {n:"2-cup carrier",t:"Couples and small orders",d:"Compact two-cup tray, also in a detachable version that splits in two.",k:2},
+ {n:"Food and cup tray",t:"Meals with a drink",d:"One tray carries a food box and two cups, ideal for food courts and fast food.",k:"f"},
+ {n:"Produce punnet",t:"Mushrooms and berries",d:"Breathable punnet for farms, packers and supermarket fresh shelves.",k:"p"}];
+const icon=k=>{
+ if(k==="f")return '<svg viewBox="0 0 200 120"><rect x="20" y="20" width="160" height="80" rx="10" fill="var(--kraft)"/><rect x="32" y="32" width="80" height="56" rx="6" fill="var(--kraft2)"/><circle cx="142" cy="44" r="15" fill="var(--kraft2)"/><circle cx="142" cy="78" r="15" fill="var(--kraft2)"/></svg>';
+ if(k==="p")return '<svg viewBox="0 0 200 120"><path d="M45 35h110l-12 70H57z" fill="var(--kraft)"/><path d="M45 35h110" stroke="var(--kraft2)" stroke-width="8"/>'+[70,95,120,82,108].map((x,i)=>'<ellipse cx="'+x+'" cy="'+(i<3?30:20)+'" rx="15" ry="10" fill="#e9dcc8" stroke="var(--kraft2)"/>').join('')+'</svg>';
+ const w=k===4?110:110,cs=k===4?[[75,40],[125,40],[75,80],[125,80]]:[[75,60],[125,60]];
+ return '<svg viewBox="0 0 200 120"><rect x="'+(100-w/2-10)+'" y="'+(k===4?10:30)+'" width="'+(w+20)+'" height="'+(k===4?100:60)+'" rx="14" fill="var(--kraft)"/>'+cs.map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="19" fill="var(--kraft2)"/>').join('')+'</svg>';
+};
+const S=[
+ ["GM-C4A","4-cup carrier","217 x 217 x 48","40 g","Regular cups"],
+ ["GM-C4B","4-cup carrier, deep","220 x 220 x 55","42 g","Large and iced cups"],
+ ["GM-C22","2x2 cup carrier","230 x 182 x 48","38 g","Four cups, slim footprint"],
+ ["GM-C2A","2-cup carrier","190 x 108 x 45","20 g","Regular cups"],
+ ["GM-C2B","2-cup carrier, wide","222 x 117 x 48","22 g","Large cups"],
+ ["GM-C2D","2-cup detachable","234 x 110 x 45","22 g","Splits into two single holders"],
+ ["GM-FT2","Food and 2-cup tray","260 x 225 x 45","45 g","Meal box plus two drinks"],
+ ["GM-PN1","Produce punnet","140 x 125 x 70","30 g","Mushrooms, berries, cherry tomatoes"]];
+const R=[
+ ["r-cup","GM-PC","Paper cups","Single wall 4 to 20 oz, juice cups 12 to 32 oz, ripple cups. White, kraft or printed."],
+ ["r-sleeve","GM-SL","Cup sleeves and lids","Kraft sleeves for 8 oz and 10 to 16 oz cups. Reclosable lids, black or white."],
+ ["r-noodlebox","GM-KS","Kraft noodle boxes","8, 16, 26 and 32 oz fold-top boxes for noodles, rice and wok dishes."],
+ ["r-lunchbox","GM-KL","Kraft lunch boxes","120 to 195 mm, with or without a window. Grease resistant."],
+ ["r-kraftbowl","GM-KB","Kraft soup and salad bowls","12 to 24 oz kraft bowls with matching lids, hot or cold."],
+ ["r-handlebox","GM-FB","Fried chicken boxes","Kraft food boxes from 100 g to 1 kg, with carry-handle options."],
+ ["r-bag","GM-PB","Kraft paper bags","Flat and twisted-handle bags in many sizes, brown or white."],
+ ["r-fibercontainer","GM-FC","Molded fibre containers","Hinged 6 x 4 to 9 x 6 in, clamshells 8 and 9 in, 2 and 3 compartment lunch boxes."],
+ ["r-fiberbowl","GM-FW","Molded fibre bowls","8 to 32 oz, burrito bowls 18 and 26 oz, square bowls, with dome lids."],
+ ["r-fibertray","GM-FP","Fibre plates and trays","Round plates 7 to 10 in, oval and square plates, sushi trays."],
+ ["r-woodcutlery","GM-WC","Wooden cutlery","Forks, knives and spoons, bulk or wrapped, plus stirrers, skewers and chopsticks."],
+ ["r-alu","GM-AL","Aluminium containers","250 cc to 3,650 cc, round, rectangular and compartment, with lids."]];
+document.getElementById('rangeGrid').innerHTML=R.map(r=>'<div class="ritem"><img src="photos/'+r[0]+'.jpg" alt="'+r[2]+'" loading="lazy"><div><div class="code">'+r[1]+' range</div><h3>'+r[2]+'</h3><p>'+r[3]+'</p></div></div>').join('');
+const L=["SKU","Product","Size (mm)","Weight","Best for"];
+document.querySelector('#spec tbody').innerHTML=S.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+L[i]+'">'+c+'</td>').join('')+'</tr>').join('');
+P[0].img="photos/GM-C4B.jpg";P[1].img="photos/GM-C2D.jpg";P[2].img="photos/GM-FT2.jpg";P[3].img="photos/GM-PN1.jpg";
+document.getElementById('prods').innerHTML=P.map(p=>'<div class="card">'+icon(p.k)+'<img src="'+p.img+'" alt="'+p.n+'" onerror="this.remove()">'+'<div class="tag">'+p.t+'</div><h3>'+p.n+'</h3><p>'+p.d+'</p></div>').join('');
+
+const s=document.getElementById('hero');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,c=Math.min(W,H)*0.92,x0=(W-c)/2,y0=(H-c)/2,r=c*0.2,g=c*0.26;
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ let dots='';for(let i=0;i<260;i++)dots+='<circle cx="'+(x0+c*0.06+rnd()*c*0.88).toFixed(1)+'" cy="'+(y0+c*0.06+rnd()*c*0.88).toFixed(1)+'" r="'+(0.6+rnd()*1.4).toFixed(1)+'" fill="#7a5532" opacity=".25"/>';
+ const cx=[W/2-g,W/2+g],cy=[H/2-g,H/2+g];
+ const wells=[[0,0],[1,0],[0,1],[1,1]];
+ const cups=[{w:[0,0],lid:"#ffffff",drink:"#6b3f1f"},{w:[1,0],lid:"#ffffff",drink:"#2f7d3a"},{w:[1,1],lid:"#ffffff",drink:"#c98a4b"}];
+ let o='<defs><radialGradient id="well" cx="40%" cy="35%"><stop offset="0" stop-color="#8f6640"/><stop offset="1" stop-color="#b98c5f"/></radialGradient><linearGradient id="tray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2bd8d"/><stop offset="1" stop-color="#c79b68"/></linearGradient></defs>';
+ o+='<rect x="'+(x0+c*0.05)+'" y="'+(y0+c*0.08)+'" width="'+c*0.94+'" height="'+c*0.94+'" rx="'+c*0.12+'" fill="#000" opacity=".18"/>';
+ o+='<rect x="'+x0+'" y="'+y0+'" width="'+c+'" height="'+c+'" rx="'+c*0.12+'" fill="url(#tray)" stroke="#9c7247" stroke-width="2"/>'+dots;
+ o+='<path d="M'+(W/2)+' '+(y0+c*0.08)+'V'+(y0+c*0.92)+'M'+(x0+c*0.08)+' '+(H/2)+'H'+(x0+c*0.92)+'" stroke="#a87b4c" stroke-width="'+c*0.03+'" stroke-linecap="round" opacity=".55"/>';
+ wells.forEach(w=>{o+='<circle cx="'+cx[w[0]]+'" cy="'+cy[w[1]]+'" r="'+r+'" fill="url(#well)"/>'});
+ cups.forEach(k=>{const X=cx[k.w[0]],Y=cy[k.w[1]];
+  o+='<circle cx="'+(X+r*0.08)+'" cy="'+(Y+r*0.12)+'" r="'+r*0.92+'" fill="#000" opacity=".22"/>';
+  o+='<circle cx="'+X+'" cy="'+Y+'" r="'+r*0.9+'" fill="'+k.lid+'" stroke="#d8d2c8" stroke-width="2"/>';
+  o+='<circle cx="'+X+'" cy="'+Y+'" r="'+r*0.62+'" fill="none" stroke="#e5ded3" stroke-width="'+r*0.08+'"/>';
+  o+='<circle cx="'+X+'" cy="'+Y+'" r="'+r*0.4+'" fill="'+k.drink+'" opacity=".9"/>';
+  o+='<rect x="'+(X+r*0.15)+'" y="'+(Y-r*1.1)+'" width="'+r*0.12+'" height="'+r*0.9+'" rx="'+r*0.06+'" fill="#1f7a3a" transform="rotate(25 '+X+' '+Y+')"/>';});
+ o+='<g class="steam" opacity=".6"><path d="M'+(cx[0]-r*0.2)+' '+(cy[0]-r*1.15)+'q'+r*0.2+' -'+r*0.3+' 0 -'+r*0.6+'" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+ const sx=x0+c*0.08,sy=y0+c*0.72;
+ o+='<g transform="rotate(-10 '+(cx[0])+' '+(cy[1])+')"><circle cx="'+cx[0]+'" cy="'+cy[1]+'" r="'+r*0.78+'" fill="none" stroke="#1f7a3a" stroke-width="4"/><text x="'+cx[0]+'" y="'+(cy[1]-4)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="'+Math.max(13,r*0.24)+'" fill="#1f7a3a">100%</text><text x="'+cx[0]+'" y="'+(cy[1]+r*0.26)+'" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="'+Math.max(11,r*0.16)+'" fill="#1f7a3a">recycled paper</text></g>';
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+document.getElementById('f').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const ok=document.getElementById('ok');
+ if(!document.getElementById('pd').checked)return;
+ const msg='Hi Goldman, sample request. Marketing consent: '+(document.getElementById('mk').checked?'yes':'no')+'. Name: '+v('n')+'. Business: '+v('b')+'. Phone: '+v('p')+'. Email: '+v('e')+'. Product: '+v('pr')+'. Volume: '+v('q')+'. Location: '+v('c')+'.';
+ ok.textContent='';
+ const t=document.createElement('p');t.textContent='Thank you, '+v('n')+'. Tap below to send your request to us on WhatsApp, and we will reply within 24 hours with your quotation and sample delivery date.';
+ const a=document.createElement('a');a.className='btn';a.href='https://wa.me/60164741930?text='+encodeURIComponent(msg);a.textContent='Send on WhatsApp';
+ const e=document.createElement('p');e.style.marginTop='10px';e.textContent='Or email the same details to goldmanres@gmail.com.';
+ ok.append(t,a,e);ok.hidden=false;
+});
+}
+</script>
+</body>
+</html>
