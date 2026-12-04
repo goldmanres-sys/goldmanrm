@@ -85,6 +85,8 @@ textarea{min-height:96px}
 .ritem>div{padding:14px 16px 16px}
 .ritem h3{font-size:18px}
 .ritem p{color:var(--soft);font-size:14px;margin:0}
+.ritem p.from{color:var(--ink);font-weight:600;margin-top:8px}
+#range .note{color:var(--soft);font-size:13px;margin-top:16px}
 .ritem .code{font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px}
 @media(max-width:900px){.range{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.range{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -150,6 +152,7 @@ footer small{display:block;color:#bfae99;margin-top:24px;font-size:13px}
     <h2>Everything else your counter needs</h2>
     <p class="lead" style="color:var(--soft)">Paper, kraft, molded fibre, wood and aluminium: one supplier for the whole takeaway order, one invoice, and mixed container loads for importers.</p>
     <div class="range" id="rangeGrid"></div>
+    <p class="note">*Indicative price per piece for the smallest size at 10,000 pieces. Trial orders from 50 pieces cost more per piece. Your written quotation confirms the final price, size and lead time.</p>
   </div>
 </section>
 
@@ -284,19 +287,19 @@ const S=[
  ["GM-FT2","Food and 2-cup tray","260 x 225 x 45","45 g","Meal box plus two drinks"],
  ["GM-PN1","Produce punnet","140 x 125 x 70","30 g","Mushrooms, berries, cherry tomatoes"]];
 const R=[
- ["r-cup","GM-PC","Paper cups","Single wall 4 to 20 oz, juice cups 12 to 32 oz, ripple cups. White, kraft or printed."],
- ["r-sleeve","GM-SL","Cup sleeves and lids","Kraft sleeves for 8 oz and 10 to 16 oz cups. Reclosable lids, black or white."],
- ["r-noodlebox","GM-KS","Kraft noodle boxes","8, 16, 26 and 32 oz fold-top boxes for noodles, rice and wok dishes."],
- ["r-lunchbox","GM-KL","Kraft lunch boxes","120 to 195 mm, with or without a window. Grease resistant."],
- ["r-kraftbowl","GM-KB","Kraft soup and salad bowls","12 to 24 oz kraft bowls with matching lids, hot or cold."],
- ["r-handlebox","GM-FB","Fried chicken boxes","Kraft food boxes from 100 g to 1 kg, with carry-handle options."],
- ["r-bag","GM-PB","Kraft paper bags","Flat and twisted-handle bags in many sizes, brown or white."],
- ["r-fibercontainer","GM-FC","Molded fibre containers","Hinged 6 x 4 to 9 x 6 in, clamshells 8 and 9 in, 2 and 3 compartment lunch boxes."],
- ["r-fiberbowl","GM-FW","Molded fibre bowls","8 to 32 oz, burrito bowls 18 and 26 oz, square bowls, with dome lids."],
- ["r-fibertray","GM-FP","Fibre plates and trays","Round plates 7 to 10 in, oval and square plates, sushi trays."],
- ["r-woodcutlery","GM-WC","Wooden cutlery","Forks, knives and spoons, bulk or wrapped, plus stirrers, skewers and chopsticks."],
- ["r-alu","GM-AL","Aluminium containers","250 cc to 3,650 cc, round, rectangular and compartment, with lids."]];
-document.getElementById('rangeGrid').innerHTML=R.map(r=>'<div class="ritem"><img src="photos/'+r[0]+'.jpg" alt="'+r[2]+'" loading="lazy"><div><div class="code">'+r[1]+' range</div><h3>'+r[2]+'</h3><p>'+r[3]+'</p></div></div>').join('');
+ ["r-cup","GM-PC","Paper cups","Single wall 4 to 20 oz, juice cups 12 to 32 oz, ripple cups. White, kraft or printed.","0.10"],
+ ["r-sleeve","GM-SL","Cup sleeves and lids","Kraft sleeves for 8 oz and 10 to 16 oz cups. Reclosable lids, black or white.","0.07"],
+ ["r-noodlebox","GM-KS","Kraft noodle boxes","8, 16, 26 and 32 oz fold-top boxes for noodles, rice and wok dishes.","0.28"],
+ ["r-lunchbox","GM-KL","Kraft lunch boxes","120 to 195 mm, with or without a window. Grease resistant.","0.30"],
+ ["r-kraftbowl","GM-KB","Kraft soup and salad bowls","12 to 24 oz kraft bowls with matching lids, hot or cold.","0.27"],
+ ["r-handlebox","GM-FB","Fried chicken boxes","Kraft food boxes from 100 g to 1 kg, with carry-handle options.","0.30"],
+ ["r-bag","GM-PB","Kraft paper bags","Flat and twisted-handle bags in many sizes, brown or white.","0.16"],
+ ["r-fibercontainer","GM-FC","Molded fibre containers","Hinged 6 x 4 to 9 x 6 in, clamshells 8 and 9 in, 2 and 3 compartment lunch boxes.","0.24"],
+ ["r-fiberbowl","GM-FW","Molded fibre bowls","8 to 32 oz, burrito bowls 18 and 26 oz, square bowls, with dome lids.","0.18"],
+ ["r-fibertray","GM-FP","Fibre plates and trays","Round plates 7 to 10 in, oval and square plates, sushi trays.","0.11"],
+ ["r-woodcutlery","GM-WC","Wooden cutlery","Forks, knives and spoons, bulk or wrapped, plus stirrers, skewers and chopsticks.","0.05"],
+ ["r-alu","GM-AL","Aluminium containers","250 cc to 3,650 cc, round, rectangular and compartment, with lids.","0.36"]];
+document.getElementById('rangeGrid').innerHTML=R.map(r=>'<div class="ritem"><img src="photos/'+r[0]+'.jpg" alt="'+r[2]+'" loading="lazy"><div><div class="code">'+r[1]+' range</div><h3>'+r[2]+'</h3><p>'+r[3]+'</p><p class="from">From RM'+r[4]+/pc*</p></div></div>').join('');
 const L=["SKU","Product","Size (mm)","Weight","Best for"];
 document.querySelector('#spec tbody').innerHTML=S.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+L[i]+'">'+c+'</td>').join('')+'</tr>').join('');
 P[0].img="photos/GM-C4B.jpg";P[1].img="photos/GM-C2D.jpg";P[2].img="photos/GM-FT2.jpg";P[3].img="photos/GM-PN1.jpg";
