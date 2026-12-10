@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const fs=require('fs');
 const R='/home/user/goldmanrm/brand/instagram/';
 const b64=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
-const monoL=b64('/home/user/goldmanrm/brand/goldman-monogram-light.png'), mono=b64('/home/user/goldmanrm/brand/goldman-monogram.png');
+const monoL=b64('/tmp/logo/mark3d.png'), mono=monoL;
 // palettes: bg, headline, accent, pillbg, pilltext, blob, monogram
 const P=[
  {bg:'linear-gradient(150deg,#1E8A55,#0F5C3A)',ink:'#FFFFFF',acc:'#FFD166',pill:'#FFD166',pt:'#0F5C3A',blob:'#2BB673',m:monoL},
