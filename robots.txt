@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goldmanres-sys.github.io/goldmanrm/sitemap.xml
