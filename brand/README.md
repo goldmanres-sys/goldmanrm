@@ -5,14 +5,14 @@ Logos, Instagram designs and the scripts that make them. Brand only as Goldman.
 ## Colours and type
 Logo colours: charcoal #2B2D30, gold #C19434, ivory #F7F3EA. Instagram accents (Dec 2026): eco green #1E8A55 / #2BB673, sunshine gold #F6C445, mint #5BE39A. Inter Black for headlines. 
 
-## Logo (3D, Dec 2026)
-New main logo: the GD shield monogram rendered in 3D with emerald green and metallic gold (`logo-3d/`).
-- `goldman-logo-3d-horizontal-dark.png` / `-light.png`: logo with wordmark for dark or light backgrounds (transparent).
-- `goldman-logo-3d-stacked-dark.png` / `-light.png`: stacked version.
-- `goldman-logo-3d-mark.png`: mark only, transparent.
-- `goldman-logo-3d-icon.png`: square icon on green gradient, for Instagram, WhatsApp and app avatars.
-- `brand-board.png`: all versions together.
-The flat logos below stay for documents that need the SSM line.
+## Brand toolkit (gold logo, Dec 2026)
+The logo is always 3D metallic gold. Everything is in `toolkit/`; the guide is `toolkit/Goldman-Brand-Toolkit.pdf`.
+- `toolkit/logo/`: horizontal, stacked and wordmark (on dark, on light), 3D gold mark at 2540 x 4630 px, and vector SVG marks (gold gradient, solid gold, black, white).
+- `toolkit/social/`: Instagram and WhatsApp avatar, LinkedIn, Facebook and YouTube banners.
+- `toolkit/print/`: business card front and back (600 dpi).
+- `toolkit/email/`: email signature banner.
+- `toolkit/web/`: favicons and site images.
+The older flat logos below stay for documents that need the SSM line.
 
 ## Files
 - `goldman-logo-full*.png`, `goldman-monogram*.png`: logos ("light" for dark backgrounds).
