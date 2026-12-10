@@ -8,7 +8,7 @@ Logo colours: charcoal #2B2D30, gold #C19434, ivory #F7F3EA. Instagram accents (
 ## Files
 - `goldman-logo-full*.png`, `goldman-monogram*.png`: logos ("light" for dark backgrounds).
 
-- `instagram/highlight-covers/`: story highlight covers (Switch, Products, Free sample, Prices, Translation, HR & business, Export, Contact).
+- `instagram/highlight-covers/`: story highlight covers (Switch, Products, Free sample, Prices, Translation, HR & compliance, Medical supply, Export, Contact).
 - `instagram/grid-covers/`: Reel covers for Switch Series 05 to 16. Text sits inside the middle 3:4 area so the profile grid crop keeps it. Four colourways (eco green, sunshine gold, charcoal, cream) rotate for a vibrant grid.
 - `instagram/grid-preview.png`: how the grid looks once all 12 are posted.
 
