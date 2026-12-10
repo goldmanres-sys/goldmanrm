@@ -39,8 +39,7 @@ const font='<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;
   await p.setContent(`<html><head>${font}</head><body style="margin:0;width:1080px;height:1920px;background:#1E1F22;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,sans-serif">
   <div style="width:640px;height:640px;border-radius:50%;background:${HC[i%2]};display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 18px #1E1F22,0 0 0 30px ${i%2?'#F6C445':'#2BB673'}">
   <svg width="340" height="340" viewBox="0 0 96 96" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></div>
-  <div style="margin-top:80px;color:#FFFFFF;font-weight:900;font-size:92px">${l.replace('&','&amp;')}</div>
-  <img src="${monoL}" style="position:absolute;bottom:110px;height:170px"></body></html>`,{waitUntil:'networkidle'});
+</body></html>`,{waitUntil:'networkidle'});
   await p.screenshot({path:R+`highlight-covers/${f}.png`});
  }
  const imgs=v.map(x=>b64(R+`grid-covers/switch-${x[0]}.png`)).reverse();
@@ -48,8 +47,8 @@ const font='<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;
  await p.setContent(`<body style="margin:0;background:#fff;display:grid;grid-template-columns:repeat(3,358px);gap:3px">${imgs.map(s=>`<div style="width:358px;height:477px;overflow:hidden"><img src="${s}" style="width:358px;margin-top:-80px"></div>`).join('')}</body>`);
  await p.screenshot({path:R+'grid-preview.png',fullPage:true});
  const hs=H.map(h=>b64(R+`highlight-covers/${h[0]}.png`));
- await p.setViewportSize({width:1100,height:260});
- await p.setContent(`<body style="margin:0;background:#fff;display:flex;gap:16px;padding:24px">${hs.map((s,i)=>`<div style="text-align:center;font:600 14px Inter,sans-serif"><div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:2px solid #ddd"><img src="${s}" style="width:110px;margin-top:-40px"></div>${H[i][1].replace('&','&amp;')}</div>`).join('')}</body>`);
+ await p.setViewportSize({width:1240,height:220});
+ await p.setContent(`<body style="margin:0;background:#fff;display:flex;gap:16px;padding:24px">${hs.map((s,i)=>`<div style="text-align:center;font:600 14px Inter,sans-serif"><div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:2px solid #ddd"><img src="${s}" style="width:110px;margin-top:-45px"></div>${H[i][1].replace('&','&amp;')}</div>`).join('')}</body>`);
  await p.screenshot({path:R+'highlights-preview.png'});
  await br.close();
 })();
