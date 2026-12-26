@@ -149,6 +149,7 @@ nav{background:linear-gradient(90deg,#0F5C3A,#17181A);color:#fff;position:sticky
 .stats div{background:linear-gradient(150deg,#0F5C3A,#17181A);color:#fff;border-radius:12px;padding:18px;text-align:center;font-size:14px;line-height:1.4}
 .stats b{display:block;font-size:28px;font-weight:800;color:#F6C445;line-height:1.25}
 .fine{font-size:14px;color:var(--soft);margin:20px 0 0}
+#products .card{background:var(--bg)}#range .ritem{background:var(--panel)}
 .card,.ritem{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .card{padding:0}.card img{position:static;height:auto;aspect-ratio:4/3}.card>div{padding:16px 18px 18px}
 .who span{border-radius:30px;border:1px solid var(--gold);background:none}
@@ -164,16 +165,66 @@ section[id],header[id]{scroll-margin-top:96px}
 @media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){nav{position:static}}
 @media(max-width:520px){.svc a{grid-template-columns:64px minmax(0,1fr)}.svc i{font-size:22px}.biz{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:36px}}
+/* 3D introduction */
+.intro{position:relative;height:calc(100vh - 92px);height:calc(100svh - 92px);min-height:560px;max-height:900px;overflow:hidden;color:#fff;background:radial-gradient(900px 620px at 72% 45%,#1E8A55cc,transparent 65%),radial-gradient(700px 500px at 100% 0,#F6C44540,transparent 60%),linear-gradient(150deg,#0F5C3A,#0d2419 60%,#17181A)}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.icaps{position:absolute;left:max(5vw,16px);top:0;bottom:96px;width:min(40%,470px);pointer-events:none;display:grid;align-items:center}
+.icap{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .6s,visibility 0s .45s}
+.icap.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .15s,transform .7s .15s}
+.icap b{display:block;color:#F6C445;font-size:clamp(18px,2vw,24px);font-weight:800;margin-bottom:8px}
+.icap strong{display:block;font-size:clamp(30px,4.3vw,58px);line-height:1.07;letter-spacing:-.03em;font-weight:900}
+.icap span{display:block;font-size:clamp(16px,1.5vw,19px);line-height:1.5;margin-top:14px;color:#F2EFE6}
+.ibar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:26px;display:flex;align-items:center;gap:14px}
+.idots{display:flex;gap:6px;flex:1;max-width:420px}
+.idots button{flex:1;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.idots button::before,.idots button::after{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:#ffffff45}
+.idots button::after{background:#F6C445;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.ibtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:30px;border:1.5px solid #ffffff90;background:#0d241999;color:#fff;font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ibtn.go{background:#F6C445;border-color:#F6C445;color:#17181A;margin-left:auto}
+.idots button:focus-visible,.ibtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.intro.flat canvas,.intro.flat .idots,.intro.flat #introPlay{display:none}
+.intro.flat::after{content:"";position:absolute;right:8%;top:14%;width:36%;height:64%;background:url(brand/toolkit/logo/goldman-mark-gold-gradient.svg) center/contain no-repeat}
+@media(max-width:860px){.intro{height:calc(100svh - 198px);min-height:540px;max-height:760px}.icaps{right:16px;width:auto;top:auto;bottom:88px;align-items:end}.icap strong{font-size:clamp(27px,7.6vw,38px)}.icap span{margin-top:8px}.ibar{bottom:18px;gap:10px}.ibtn{padding:0 14px}}
+/* Journey and process */
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:28px 0 0;padding:0;list-style:none}
+.road li{border-top:4px solid var(--gold);padding-top:14px;position:relative;font-size:14.5px;color:var(--soft)}
+.road li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:#0F5C3A;border:4px solid var(--gold)}
+.road b{display:block;color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:4px}.road i{font-style:normal;font-weight:800;color:var(--label);font-size:20px;display:block}
+.make{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none;counter-reset:m}
+.make li{counter-increment:m;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14.5px;color:var(--soft)}
+.make li::before{content:counter(m);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0F5C3A;color:#F6C445;font-weight:800;margin-bottom:12px}
+.make b{display:block;color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:4px}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-top:18px;text-underline-offset:4px}
+@media(max-width:1000px){.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.make{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.road,.make{grid-template-columns:minmax(0,1fr);row-gap:14px}.road li{border-top:0;border-left:4px solid var(--gold);padding:0 0 6px 20px}.road li::before{left:-11px;top:4px}}
+@media(prefers-reduced-motion:reduce){.icap,.icap.on{transition:none;transform:none}}
 </style>
 
 </head>
-<body>
+<body id="top">
 <nav aria-label="Main">
   <a class="logo" href="#top"><img src="brand/toolkit/web/logo-nav.png" alt="Goldman Resources &amp; Management, SME Business Solutions" width="200" height="69"></a>
-  <ul><li><a href="#services">Services</a></li><li><a href="#businesses">Who we help</a></li><li><a href="hr-compliance/">HR &amp; Compliance</a></li><li><a href="#products">Eco packaging</a></li><li><a href="#export">Export</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#services">Services</a></li><li><a href="hr-compliance/">HR &amp; Compliance</a></li><li><a href="#products">Eco packaging</a></li><li><a href="journey/">Our journey</a></li><li><a href="#export">Export</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
-<header class="hero band" id="top">
+<section class="intro" id="intro" aria-label="Introduction to Goldman">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="icaps">
+    <p class="icap on"><b>Since 2017</b><strong>This is Goldman.</strong><span>A Malaysian business that spots a real problem, builds the solution and leaves impact behind.</span></p>
+    <p class="icap"><b>2017, Georgetown</b><strong>It started with words.</strong><span>Translation, transcription and document support for small and medium businesses.</span></p>
+    <p class="icap"><b>2020, the pandemic</b><strong>Then the country needed help.</strong><span>We made hand sanitiser and gave 100,000 bottles to frontliners across Malaysia.</span></p>
+    <p class="icap"><b>2021 to 2023</b><strong>Waste became something useful.</strong><span>Research on turning used gloves back into latex, a by-product into detergent, and candles in coconut shells.</span></p>
+    <p class="icap"><b>2025, sustainable packaging</b><strong>Fibre, pressed into shape.</strong><span>Almost no water, a hot press and a few seconds. Packaging made to replace single-use plastic.</span></p>
+    <p class="icap"><b>Today</b><strong>One team for every kind of business.</strong><span>HR, compliance support, analytics, systems, translation and sustainable packaging.</span></p>
+  </div>
+  <div class="ibar"><button class="ibtn" id="introPlay" type="button">Pause</button><div class="idots"><button type="button" aria-label="Go to: Since 2017"></button><button type="button" aria-label="Go to: 2017, Georgetown"></button><button type="button" aria-label="Go to: 2020, the pandemic"></button><button type="button" aria-label="Go to: 2021 to 2023"></button><button type="button" aria-label="Go to: 2025, sustainable packaging"></button><button type="button" aria-label="Go to: Today"></button></div><a class="ibtn go" href="#welcome">Enter site</a></div>
+</section>
+<script type="module">
+const go=()=>import("./intro/intro.min.js").catch(()=>document.getElementById("intro").classList.add("flat"));
+document.readyState==="complete"?go():addEventListener("load",go);
+</script>
+
+<header class="hero band" id="welcome">
   <div class="wrap">
     <div>
       <p class="lab">Goldman Resources &amp; Management</p>
@@ -225,19 +276,33 @@ section[id],header[id]{scroll-margin-top:96px}
   </div>
 </section>
 
-<section class="band" id="products">
+<section class="band" id="journey">
+  <div class="wrap">
+    <p class="lab">Our journey</p>
+    <h2>Same mission, new frontiers</h2>
+    <p class="lead" style="color:var(--soft)">Good business should leave the world better than it found it. Goldman has reinvented itself seven times around that one belief.</p>
+    <ol class="road"><li><i>2017</i><b>Words first</b>Translation, transcription and document support for SMEs in Georgetown, Penang.</li><li><i>2020</i><b>Pandemic pivot</b>Hand sanitiser at RM7 a bottle, then gloves and test kits nationwide.</li><li><i>2021</i><b>Kedah and circular R&amp;D</b>A second branch in Sungai Petani, and research into turning used gloves back into latex.</li><li><i>2022</i><b>Industrial by-products</b>A study on turning fertiliser plant by-product into industrial detergent.</li><li><i>2023</i><b>Coconut-shell candles</b>More than 100,000 candles sold to hotel chains with WaxLab.</li><li><i>2025</i><b>Sustainable packaging</b>Dry molded pulp food packaging to replace single-use plastic.</li></ol>
+    <a class="more" href="journey/">Read the full Goldman story</a>
+  </div>
+</section>
+
+<section class="band" id="products" style="background:var(--panel)">
   <div class="wrap">
     <p class="lab">Sustainable packaging</p>
     <h2>Cup carriers and pulp trays</h2>
     <p class="lead" style="color:var(--soft)">Our core range: firm, grease-resistant molded pulp from 100% recycled paper, made in an FSSC 22000 and BRCGS certified factory, from 50 pieces and up to 1 million pieces within 30 days of your PO.</p>
     <div class="grid4" id="prods"></div>
+    <h3 style="margin-top:36px" id="process">How dry molded fibre packaging is made</h3>
+    <p style="color:var(--soft);max-width:44em">Our newest packaging technology forms fibre with heat and pressure in place of large amounts of water, so there is far less drying to do.</p>
+    <ol class="make"><li><b>Fluff the fibre</b>Sheets of cellulose fibre are milled into soft, dry fluff.</li><li><b>Form the mat</b>Air lays the fluff into an even mat, so there is no wet pulp to drain.</li><li><b>Hot press</b>Heat and pressure lock the fibres into a strong shape within seconds.</li><li><b>Trim and check</b>Edges are trimmed clean, and size, strength and finish are checked.</li><li><b>Pack and deliver</b>Pieces are stacked, packed and sent to your outlet or port.</li></ol>
+    <a class="more" href="packaging-process/">See the full process, from fibre to recovery</a>
     <h3 style="margin-top:36px">Range and specifications</h3>
     <div class="scroll"><table class="spec stack" id="spec"><thead><tr><th>SKU</th><th>Product</th><th>Size (L x W x H mm)</th><th>Weight</th><th>Best for</th></tr></thead><tbody></tbody></table></div>
     <p style="color:var(--soft);font-size:14px;margin-top:10px">All items brown, 100% recycled paper pulp. Tolerance about ±2 to 3 mm and ±2 to 4 g. Fits most 8 to 22 oz cups; send us your cup size and we'll confirm the fit.</p>
   </div>
 </section>
 
-<section class="band" id="range" style="background:var(--panel)">
+<section class="band" id="range">
   <div class="wrap">
     <h2>Everything else your counter needs</h2>
     <p class="lead" style="color:var(--soft)">Paper, kraft, molded fibre, wood and aluminium: one supplier for the whole takeaway order, one invoice, and mixed container loads for importers.</p>
