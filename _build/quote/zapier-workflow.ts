@@ -63,7 +63,7 @@ const workflow = defineDurable({
           actionType: "write",
           actionKey: "message",
           connection: "gmail",
-          inputs: { to: [GOLDMAN], subject: `URGENT: new job ${no}, ${c.name}, ${q.total}`, body: alert, body_type: "html", from_name: "Goldman website", reply_to: email },
+          inputs: { to: [GOLDMAN], subject: `URGENT: new job ${no}, ${c.name}, ${q.total}`, body: alert, body_type: "html", from_name: "Goldman website", reply_to: email, label_ids: ["INBOX", "UNREAD", "IMPORTANT", "STARRED"] },
         }),
       );
       result.alert = "sent";
