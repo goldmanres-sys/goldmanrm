@@ -17,6 +17,7 @@ ICON = {
  'box': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
  'ship': '<path d="M3 14h18l-2.5 6h-13zM6 14V8h12v6M12 8V4"/>',
  'gift': '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9C8 9 7 4 9.5 4S12 9 12 9s0-5 2.5-5S16 9 12 9"/>',
+ 'post': '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16l3-4 2 2.5 1.5-2L17 16zM8 7h8"/>',
  'road': '<path d="M5 20c0-5 14-4 14-9s-9-4-9-4M7 7a2 2 0 1 0 0-.01M10 7"/>',
  'chat': '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>',
  'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>', 'down': '<path d="M6 9l6 6 6-6"/>', 'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -31,7 +32,8 @@ SERVICES = [  # key, folder, name, icon, one line, the problem in the buyer's wo
  ('compliance', 'compliance-support/', 'Compliance support', 'shield', 'Filing calendars, checklist audits, PDPA measures and SOPs.', 'I worry we missed a filing date.', 'In HR Complete, or quoted alone'),
  ('analytics', 'data-analytics/', 'Data analytics and BI', 'chart', 'Sales, finance and staff numbers in live Power BI dashboards.', 'I only see my numbers at month end.', 'Setup fee plus monthly plan'),
  ('systems', 'business-systems/', 'Business systems', 'app', 'Leave and claims apps, approvals, trackers and portals.', 'Approvals get lost in WhatsApp.', 'Fixed project fee'),
- ('translation', 'translation/', 'Translation and transcription', 'words', 'Legal, court and business documents, recordings and meetings.', 'A document is due in another language.', 'Written quote before work starts'),
+ ('digital', 'website-social-media/', 'Website and social media', 'post', 'Website analytics, content planning and social media management.', 'People visit, but nobody messages us.', 'Quoted after a free call'),
+ ('translation', 'translation/', 'Translation and transcription', 'words', 'Documents, meetings, recordings, court audio and video subtitles.', 'We need this in another language.', 'Written quote before work starts'),
  ('packaging', 'packaging/', 'Sustainable packaging', 'leaf', 'Hot and cold cups, plates, trays, boxes, bags and cutlery.', 'We need to move away from plastic.', 'From 50 pieces, export FOB'),
 ]
 PACK = [('packaging/', 'Packaging overview', 'leaf', 'The range, prices, certificates and printing.'), ('product-range/', 'Full range and sizes', 'box', 'Hot cups, cold cups, straws, plates, boxes and more.'), ('packaging/#system', 'The whole system', 'shield', 'Audit, SOP, packaging, take-back and rewards.'), ('packaging-process/', 'How it is made', 'leaf', 'From loose fibre to finished packaging, and back.'), ('packaging/#export', 'Export and wholesale', 'ship', 'Full and mixed containers, quoted FOB.'), ('packaging/#sample', 'Free sample pack', 'gift', 'Test the fit before you order.')]
@@ -49,7 +51,7 @@ def nav(cur):
     li = lambda u, n, i, d: f'<li><a href="{{root}}{u}"{here(u)}><i class="ic">{icon(i)}</i><span><b>{n}</b>{d}</span></a></li>'
     grp = lambda id, name, rows, on: f'<li><button type="button" aria-expanded="false" aria-controls="{id}"{" class=here" if on else ""}>{name}{icon("down")}</button><div class="panel" id="{id}"><ul>' + ''.join(li(*r) for r in rows) + '</ul></div></li>'
     sv = [(s[1], s[2], s[3], s[4]) for s in SERVICES]
-    folders = [s[1] for s in SERVICES[:5]]
+    folders = [s[1] for s in SERVICES[:6]]
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in">
 <a class="logo" href="{{root}}"><img src="{{root}}assets/logo.webp" alt="Goldman Resources &amp; Management, home" width="119" height="50"></a>
@@ -66,7 +68,7 @@ def nav(cur):
 def foot():
     a = lambda u, n: f'<li><a href="{{root}}{u}">{n}</a></li>'
     return f'''<footer class="foot"><div class="wrap"><div class="cols">
-<div><img src="{{root}}assets/logo.webp" alt="" width="160" height="67" loading="lazy"><p style="margin-top:18px;max-width:28em">HR, compliance, analytics, systems, translation and sustainable packaging for every kind of business in Malaysia.</p></div>
+<div><img src="{{root}}assets/logo.webp" alt="" width="160" height="67" loading="lazy"><p style="margin-top:18px;max-width:28em">HR, compliance, analytics, systems, social media, translation, subtitles and sustainable packaging for every kind of business in Malaysia.</p></div>
 <nav aria-label="Services"><h2>Services</h2><ul>{"".join(a(s[1], s[2]) for s in SERVICES)}</ul></nav>
 <nav aria-label="Company"><h2>Explore</h2><ul>{a("product-range/", "Full range and sizes")}{a("packaging-process/", "How packaging is made")}{a("packaging/#export", "Export and wholesale")}{a("packaging/#sample", "Free sample pack")}{a("journey/", "Our story")}{a("contact/", "Contact")}</ul></nav>
 <div><h2>Talk to us</h2><ul><li><a href="{wa("Hi Goldman, I have a question.")}">WhatsApp 016-474 1930</a></li><li><a href="tel:+60164741930">Call +60 16-474 1930</a></li><li><a href="mailto:goldmanres@gmail.com">goldmanres@gmail.com</a></li><li><a href="https://www.instagram.com/goldmanresources/">Instagram @goldmanresources</a></li></ul><p style="margin-top:10px">Monday to Saturday, 9am to 6pm</p></div>
@@ -92,7 +94,7 @@ btn = lambda t, u, c='': f'<a class="btn {c}" href="{u}">{t}</a>'
 def toc(rows): return '<div class="toc"><nav aria-label="On this page"><ul>' + ''.join(f'<li><a href="#{a}">{b}</a></li>' for a, b in rows) + '</ul></nav></div>\n'
 
 BIZ = {"@type": "LocalBusiness", "@id": BASE + "#business", "name": "Goldman Resources & Management", "alternateName": "Goldman", "legalName": "Goldman Resources & Management", "identifier": "SSM 202503306841 (003793119-T)", "url": BASE, "logo": BASE + "brand/toolkit/social/goldman-avatar-1080.png", "image": BASE + "photos/scene-range.jpg", "telephone": "+60164741930", "email": "goldmanres@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya", "addressLocality": "Sungai Petani", "addressRegion": "Kedah", "postalCode": "08000", "addressCountry": "MY"}, "areaServed": ["Malaysia", "Worldwide"], "sameAs": ["https://www.instagram.com/goldmanresources/"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "18:00"}],
- "description": "Business services for every kind of business in Malaysia: outsourced HR and payroll, compliance support, data analytics and BI, business systems, translation and transcription, and sustainable packaging.",
+ "description": "Business services for every kind of business in Malaysia: outsourced HR and payroll, compliance support, data analytics and BI, business systems, website and social media management, translation, transcription and subtitles, and sustainable packaging.",
  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Goldman business services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s[2], "description": s[4], "url": BASE + s[1]}} for s in SERVICES]}}
 
 def page(path, title, desc, body, crumb=(), faqs=(), ld=(), css='', script='', index=True):

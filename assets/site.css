@@ -111,7 +111,7 @@ html:not(.js) .top{height:auto;position:static}html:not(.js) .top .in,html:not(.
 .kinds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .kinds>li{background:#fff;border-radius:20px;padding:26px;border-top:8px solid #0F5C3A}.kinds>.k-b{border-color:#F6C445}.kinds>.k-r{border-color:#8a7a52}
 .kinds p{margin:12px 0 0;font-size:16px}.kinds .days{font-weight:700;font-size:20px;margin-top:4px}.kinds h4{margin:22px 0 8px;font-size:16px}
-.in{margin:0;padding:0;list-style:none;font-size:15px}.in li{padding:8px 0;border-top:1px solid var(--line)}.in a{font-weight:650}
+.kinds .in{margin:0;padding:0;list-style:none;font-size:15px}.kinds .in li{padding:8px 0;border-top:1px solid var(--line)}.kinds .in a{font-weight:650}
 @media(max-width:980px){.kinds{grid-template-columns:minmax(0,1fr)}.sizes .tag{margin-top:6px}}
 /* Full range page: gallery, filter, viewer and quote list */
 [hidden]{display:none!important}
@@ -137,3 +137,5 @@ html:not(.js) .top{height:auto;position:static}html:not(.js) .top .in,html:not(.
 @media print{.quote,.finder,.add{display:none}}
 .qacts .g{flex:1.7}.qacts .btn{white-space:nowrap;font-size:16px}@media(max-width:480px){.vtools{padding-inline:12px;gap:6px}.vtools button{padding-inline:11px;font-size:15px}}
 .more{margin-top:16px}
+@media(min-width:1101px){.svc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.langs{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0}.langs li{background:#0F5C3A;color:#fff;border-radius:30px;padding:9px 20px;font-weight:650}.langs li:last-child{background:#F6C445;color:#17181A}

@@ -1,13 +1,14 @@
 # Goldman Resources & Management
 
-> Malaysian business services company. HR and payroll, compliance support, data analytics, business systems, translation and transcription, and sustainable food packaging. Based in Sungai Petani, Kedah. Began in Georgetown, Penang in 2017.
+> Malaysian business services company. HR and payroll, compliance support, data analytics, business systems, website and social media management, translation, transcription and subtitles, and sustainable food packaging. Based in Sungai Petani, Kedah. Began in Georgetown, Penang in 2017.
 
 ## Services
 - [HR and payroll](https://goldmanres-sys.github.io/goldmanrm/hr-compliance/): Payroll, EPF, SOCSO, EIS, PCB, leave and staff records. From RM15 per headcount a month.
 - [Compliance support](https://goldmanres-sys.github.io/goldmanrm/compliance-support/): Filing calendars, checklist audits, PDPA measures and SOPs. In HR Complete, or quoted alone.
 - [Data analytics and BI](https://goldmanres-sys.github.io/goldmanrm/data-analytics/): Sales, finance and staff numbers in live Power BI dashboards. Setup fee plus monthly plan.
 - [Business systems](https://goldmanres-sys.github.io/goldmanrm/business-systems/): Leave and claims apps, approvals, trackers and portals. Fixed project fee.
-- [Translation and transcription](https://goldmanres-sys.github.io/goldmanrm/translation/): Legal, court and business documents, recordings and meetings. Written quote before work starts.
+- [Website and social media](https://goldmanres-sys.github.io/goldmanrm/website-social-media/): Website analytics, content planning and social media management. Quoted after a free call.
+- [Translation and transcription](https://goldmanres-sys.github.io/goldmanrm/translation/): Documents, meetings, recordings, court audio and video subtitles. Written quote before work starts.
 - [Sustainable packaging](https://goldmanres-sys.github.io/goldmanrm/packaging/): Hot and cold cups, plates, trays, boxes, bags and cutlery. From 50 pieces, export FOB.
 
 ## Facts
@@ -15,6 +16,7 @@
 - Packaging: trial orders from 50 pieces, free samples, export quoted FOB from Malaysian ports.
 - Fully compostable in 60 to 90 days (commercial composting): molded fibre plates, bowls and containers, wood and bamboo items, plant-based cutlery, paper bags, pizza boxes. Biodegradable, no fixed time: paper straws, cup sleeves, cup carriers. Recyclable, not compostable as standard: kraft boxes, paper cups, paper bowls, food trays, aluminium. Premium water-based coating makes paper items compostable.
 - Dry molded fibre range: FDA, EU, FSC and ISO 9001.
+- Languages: Malay, English, Mandarin and other Chinese dialects, Tamil, and others on request. Work covers meetings and minutes, business and court recordings, documents, film and YouTube subtitles, and interpretation.
 - First call: free, 30 minutes.
 - Goldman is not a law firm and does not give legal advice.
 
