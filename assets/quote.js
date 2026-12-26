@@ -44,9 +44,9 @@ function goldmanQuote(q, today) {
 }
 // Instant quote form on the translation page.
 (() => {
-  // Every quote goes to Goldman's WhatsApp as a job message, which the client sends with one tap.
-  // The emailed copy uses FormSubmit. Set EMAIL to true once Goldman has clicked its activation email; ?setup=1 shows it for testing.
-  const params = new URLSearchParams(location.search), EMAIL = false || params.has('setup'), TO = 'https://formsubmit.co/goldmanres@gmail.com';
+  // Every quote goes to Goldman's Zapier job alert (see zapier-workflow.ts), so it arrives even if the client never presses send in WhatsApp.
+  // Zapier's trial ends on 3 January 2027. After UNTIL the form uses WhatsApp only, so no job is lost. Move the date once a paid plan is on.
+  const HOOK = 'https://hooks.zapier.com/hooks/catch/29687785/C8Djwx15B5pbovfHV/', UNTIL = '2027-01-02';
   const f = document.querySelector('#instant form'); if (!f) return;
   const out = f.querySelector('.qres'), F = f.elements, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = new Date(), iso = n => new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + n)).toISOString().slice(0, 10), today = iso(0);
@@ -75,27 +75,22 @@ function goldmanQuote(q, today) {
     w.document.write('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Goldman quote ' + no + '</title><style>body{font:15px/1.5 Arial,sans-serif;color:#17181A;max-width:680px;margin:30px auto;padding:0 20px}header{border-bottom:4px solid #F6C445;padding-bottom:12px;color:#0F5C3A}header b{font-size:21px}table{width:100%;border-collapse:collapse;margin:18px 0}td{padding:9px 6px;border-bottom:1px solid #ddd;vertical-align:top}td:last-child{text-align:right;font-weight:bold}.t{font-size:20px;text-align:right}address{font-style:normal;white-space:pre-line}small{color:#555}</style><header><b>Goldman Resources &amp; Management</b><br><small>SSM 202503306841 (003793119-T). No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah<br>WhatsApp 016-474 1930. goldmanres@gmail.com</small></header><h1>Quote ' + no + '</h1><address>' + esc([d.name, d.company, d.address, d.email, d.phone].filter(Boolean).join('\n')) + '</address>' + table(q.dates) + table(q.rows) + '<p class="t"><b>Total: ' + esc(q.total) + '</b></p><small>' + q.notes.map(esc).join(' ') + '</small></html>');
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
   }
-  function sendJob() {
+  async function sendJob() {
     no = number(); const d = read(), wa = 'https://wa.me/60164741930?text=' + encodeURIComponent(job(d));
-    say(`<b>Quote ${no} is ready.</b><p>Press send in WhatsApp to give us the job, then share your file in the same chat. If WhatsApp did not open, use the button below.</p><div class="btns" style="margin-top:0"><a class="btn g" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn line" type="button" data-p>Save as PDF</button>${EMAIL ? '<button class="btn line" type="button" data-m>Email me a copy</button>' : ''}</div>`);
-    box.querySelector('a').href = wa; box.querySelector('[data-p]').onclick = () => printQuote(d);
-    if (EMAIL) box.querySelector('[data-m]').onclick = () => sendQuote(d);
+    const tell = (title, text) => {
+      say(`<b>${title}</b><p>${text}</p><div class="btns" style="margin-top:0"><a class="btn g" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn line" type="button">Save as PDF</button></div>`);
+      box.querySelector('a').href = wa; box.querySelector('button').onclick = () => printQuote(d);
+    };
+    const byHand = 'Press send in WhatsApp to give us the job, then share your file in the same chat. If WhatsApp did not open, use the button below.';
     window.open(wa, '_blank', 'noopener');
-  }
-  function sendQuote(d) {
-    const fields = [['Quote number', no], ['name', d.name], ['Company', d.company], ['Address', d.address], ['email', d.email], ['Phone', d.phone], ...q.dates, ...q.rows.map(r => [r[0], r[1] + ' = ' + r[2]]), ['Total', q.total], ['Notes', q.notes.join(' ')],
-      ['_subject', 'Copy of quote ' + no + ', ' + d.name + ', ' + q.total], ['_template', 'table'], ['_honey', d.website],
-      ['_autoresponse', 'Thank you for asking Goldman Resources & Management for a quote. Your quote ' + no + ' is below. Total: ' + q.total + '. To accept it, send your file and the quote number to goldmanres@gmail.com or WhatsApp 016-474 1930.'],
-      ['_next', location.origin + location.pathname + '?quote=sent']];
-    try { sessionStorage.setItem('quote', JSON.stringify([no, d.email])); } catch (x) {}
-    const g = document.createElement('form'); g.method = 'POST'; g.action = TO; g.hidden = true;
-    fields.filter(x => x[1]).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; g.append(i); });
-    document.body.append(g); g.submit();
-  }
-  if (params.get('quote') === 'sent') {
-    let s = []; try { s = JSON.parse(sessionStorage.getItem('quote')) || []; } catch (x) {}
-    say(`<b>Quote ${esc(s[0] || '')} is on its way${s[1] ? ' to ' + esc(s[1]) : ''}.</b><p>Check your spam folder if it is not there in a few minutes. To accept, send us your file and the quote number.</p>`);
-    const go = () => box.scrollIntoView({ block: 'center' }); document.readyState === 'complete' ? go() : addEventListener('load', () => setTimeout(go, 100));
+    if (today > UNTIL) return tell(`Quote ${no} is ready.`, byHand);
+    const b = f.querySelector('[type=submit]'); b.disabled = true; tell(`Sending quote ${no}`, 'One moment.');
+    try {
+      const r = await fetch(HOOK, { method: 'POST', keepalive: true, body: new URLSearchParams({ ...d, no, certified: d.certified ? 'yes' : '' }) });
+      if (!r.ok) throw new Error(r.status);
+      tell(`We have your request, quote ${no}.`, `Your quote is on its way to ${esc(d.email)}. Check your spam folder too. To start sooner, press send in WhatsApp and share your file there.`);
+    } catch (x) { tell(`Quote ${no} is ready.`, byHand); }
+    b.disabled = false;
   }
   f.addEventListener('submit', e => {
     e.preventDefault(); show(); if (q.error) return say(`<b>${q.error}</b>`);
