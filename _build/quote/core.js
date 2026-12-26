@@ -1,4 +1,4 @@
-// Goldman quote rules. The website and the Gmail script both use this file, so prices always match.
+// Goldman quote rules: rates, dates and wording. Keep in step with the rates table in content.py.
 function goldmanQuote(q, today) {
   const DAYS = { '4 weeks': [28, 4], '3 weeks': [21, 5], '2 weeks': [14, 6], '7 days': [7, 7], 'Under 7 days': [0, 0] };
   const MAIN = ['English', 'Malay', 'Mandarin', 'Tamil', 'Malay and English mixed', 'Mixed with Mandarin or Tamil'];

@@ -154,10 +154,7 @@ DONE = []
 
 if __name__ == '__main__':
     import build, content
-    # The quote rules are shared by the website form and the Gmail script (copy Code.gs into script.google.com)
-    core = open('_build/quote/core.js').read()
-    open('assets/quote.js', 'w').write(core + open('_build/quote/ui.js').read())
-    open('_build/quote/Code.gs', 'w').write(core + '\nconst OPTIONS = ' + json.dumps(content.QUOTE) + ';\n' + open('_build/quote/mail.js').read())
+    open('assets/quote.js', 'w').write(open('_build/quote/core.js').read() + open('_build/quote/ui.js').read())
     content.make()
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{DATE}</lastmod></url>\n' for p in [d[0] for d in build.DONE] + ['links/']) + '</urlset>\n')
     json.dump(build.DONE, open('/tmp/pages.json', 'w'))
