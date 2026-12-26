@@ -44,8 +44,8 @@ function goldmanQuote(q, today) {
 }
 // Instant quote form on the translation page.
 (() => {
-  // Every quote goes to Goldman's Zapier job alert (see zapier-workflow.ts), so it arrives even if the client never presses send in WhatsApp.
-  // Zapier's trial ends on 3 January 2027. After UNTIL the form uses WhatsApp only, so no job is lost. Move the date once a paid plan is on.
+  // Every quote goes to Goldman's Zapier job alert (see zapier-workflow.ts): urgent email to Goldman, quote to the client, row in the job list.
+  // Webhooks stop with Zapier's trial on 3 January 2027. After UNTIL the client's own email app is used, so no job is lost.
   const HOOK = 'https://hooks.zapier.com/hooks/catch/29687785/C8Djwx15B5pbovfHV/', UNTIL = '2027-01-02';
   const f = document.querySelector('#instant form'); if (!f) return;
   const out = f.querySelector('.qres'), F = f.elements, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -67,29 +67,29 @@ function goldmanQuote(q, today) {
   function number() { const t = new Date(), two = n => String(n).padStart(2, '0'); return 'GQ-' + today.slice(2).replace(/-/g, '') + '-' + two(t.getHours()) + two(t.getMinutes()) + two(t.getSeconds()); }
   function job(d) {
     const due = (q.dates.find(x => x[0] === 'Transcript ready by') || ['', 'To be confirmed'])[1];
-    return ['*NEW JOB ' + no + '*', '*Due:* ' + due, '*Total:* ' + q.total, '', '*Work*', ...q.rows.map(r => r[0] + ': ' + r[1] + ' = ' + r[2]), '', '*Client*', d.name, ...(d.company ? [d.company] : []), d.address, d.email, ...(d.phone ? [d.phone] : []), '', '*Dates*', ...q.dates.map(x => x.join(': ')), '', 'I will send the file in this chat.'].join('\n');
+    return ['NEW JOB ' + no, 'Due: ' + due, 'Total: ' + q.total, '', 'Work', ...q.rows.map(r => r[0] + ': ' + r[1] + ' = ' + r[2]), '', 'Client', d.name, ...(d.company ? [d.company] : []), d.address, d.email, ...(d.phone ? [d.phone] : []), '', 'Dates', ...q.dates.map(x => x.join(': ')), '', 'I will attach or send the file.'].join('\n');
   }
   function printQuote(d) {
     const w = open('', '_blank'); if (!w) return;
     const table = rows => '<table>' + rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table>';
-    w.document.write('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Goldman quote ' + no + '</title><style>body{font:15px/1.5 Arial,sans-serif;color:#17181A;max-width:680px;margin:30px auto;padding:0 20px}header{border-bottom:4px solid #F6C445;padding-bottom:12px;color:#0F5C3A}header b{font-size:21px}table{width:100%;border-collapse:collapse;margin:18px 0}td{padding:9px 6px;border-bottom:1px solid #ddd;vertical-align:top}td:last-child{text-align:right;font-weight:bold}.t{font-size:20px;text-align:right}address{font-style:normal;white-space:pre-line}small{color:#555}</style><header><b>Goldman Resources &amp; Management</b><br><small>SSM 202503306841 (003793119-T). No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah<br>WhatsApp 016-474 1930. goldmanres@gmail.com</small></header><h1>Quote ' + no + '</h1><address>' + esc([d.name, d.company, d.address, d.email, d.phone].filter(Boolean).join('\n')) + '</address>' + table(q.dates) + table(q.rows) + '<p class="t"><b>Total: ' + esc(q.total) + '</b></p><small>' + q.notes.map(esc).join(' ') + '</small></html>');
+    w.document.write('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Goldman quote ' + no + '</title><style>body{font:15px/1.5 Arial,sans-serif;color:#17181A;max-width:680px;margin:30px auto;padding:0 20px}header{border-bottom:4px solid #F6C445;padding-bottom:12px;color:#0F5C3A}header b{font-size:21px}table{width:100%;border-collapse:collapse;margin:18px 0}td{padding:9px 6px;border-bottom:1px solid #ddd;vertical-align:top}td:last-child{text-align:right;font-weight:bold}.t{font-size:20px;text-align:right}address{font-style:normal;white-space:pre-line}small{color:#555}</style><header><b>Goldman Resources &amp; Management</b><br><small>SSM 202503306841 (003793119-T). No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah<br>Phone 016-474 1930. goldmanres@gmail.com</small></header><h1>Quote ' + no + '</h1><address>' + esc([d.name, d.company, d.address, d.email, d.phone].filter(Boolean).join('\n')) + '</address>' + table(q.dates) + table(q.rows) + '<p class="t"><b>Total: ' + esc(q.total) + '</b></p><small>' + q.notes.map(esc).join(' ') + '</small></html>');
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
   }
   async function sendJob() {
-    no = number(); const d = read(), wa = 'https://wa.me/60164741930?text=' + encodeURIComponent(job(d));
-    const tell = (title, text) => {
-      say(`<b>${title}</b><p>${text}</p><div class="btns" style="margin-top:0"><a class="btn g" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn line" type="button">Save as PDF</button></div>`);
-      box.querySelector('a').href = wa; box.querySelector('button').onclick = () => printQuote(d);
+    no = number(); const d = read();
+    const mail = 'mailto:goldmanres@gmail.com?subject=' + encodeURIComponent('URGENT: new job ' + no + ', ' + d.name) + '&body=' + encodeURIComponent(job(d));
+    const tell = (title, text, byHand) => {
+      say(`<b>${title}</b><p>${text}</p><div class="btns" style="margin-top:0">${byHand ? '<a class="btn g">Send by email</a>' : ''}<button class="btn line" type="button">Save as PDF</button></div>`);
+      if (byHand) box.querySelector('a').href = mail; box.querySelector('button').onclick = () => printQuote(d);
     };
-    const byHand = 'Press send in WhatsApp to give us the job, then share your file in the same chat. If WhatsApp did not open, use the button below.';
-    window.open(wa, '_blank', 'noopener');
-    if (today > UNTIL) return tell(`Quote ${no} is ready.`, byHand);
+    const manual = () => tell(`Quote ${no} is ready.`, 'One more step: send it to us from your own email with the button below, and attach your file.', true);
+    if (today > UNTIL) return manual();
     const b = f.querySelector('[type=submit]'); b.disabled = true; tell(`Sending quote ${no}`, 'One moment.');
     try {
       const r = await fetch(HOOK, { method: 'POST', keepalive: true, body: new URLSearchParams({ ...d, no, certified: d.certified ? 'yes' : '' }) });
       if (!r.ok) throw new Error(r.status);
-      tell(`We have your request, quote ${no}.`, `Your quote is on its way to ${esc(d.email)}. Check your spam folder too. To start sooner, press send in WhatsApp and share your file there.`);
-    } catch (x) { tell(`Quote ${no} is ready.`, byHand); }
+      tell(`We have your request, quote ${no}.`, `Your quote is on its way to ${esc(d.email)}. Reply to that email with your file to start the job.`);
+    } catch (x) { manual(); }
     b.disabled = false;
   }
   f.addEventListener('submit', e => {

@@ -39,10 +39,8 @@ const workflow = defineDurable({
     const work = q.rows.map((r: string[]) => `${r[0]}: ${r[1]} = ${r[2]}`).join("; ");
     const table = (rows: string[][]) => '<table style="border-collapse:collapse;width:100%;margin:0 0 18px">' + rows.map((r) => "<tr>" + r.map((x, n) => `<td style="padding:9px 6px;border-bottom:1px solid #E7E2D3;vertical-align:top${n === r.length - 1 ? ";text-align:right;font-weight:bold" : ""}">${safe(x)}</td>`).join("") + "</tr>").join("") + "</table>";
     const client = [c.name, c.company, c.address, email, c.phone].filter(Boolean).map(safe).join("<br>");
-    const quote = `<div style="max-width:640px;font:15px/1.5 Arial,sans-serif;color:#17181A"><div style="background:#0F5C3A;color:#fff;padding:18px 22px"><b style="font-size:19px;color:#F6C445">Goldman Resources &amp; Management</b><br><span style="font-size:13px">SSM 202503306841 (003793119-T)</span></div><div style="padding:22px"><h1 style="font-size:23px;margin:0 0 14px">Quote ${no}</h1><p><b>Prepared for</b><br>${client}</p>${table(q.dates)}${table(q.rows)}<p style="font-size:19px;text-align:right"><b>Total: ${safe(q.total)}</b></p><p style="font-size:13px;color:#55564F">${q.notes.map(safe).join("<br>")}</p><p style="background:#FFF6E3;padding:12px 14px"><b>To accept:</b> reply to this email with your file and the words "I accept quote ${no}".</p><p style="font-size:13px;color:#55564F">WhatsApp 016-474 1930, ${GOLDMAN}<br>No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah<br>${SITE}<br><br>You received this because this address was entered in the quote form on our website. If that was not you, please ignore it.</p></div></div>`;
-    const digits = c.phone.replace(/\D/g, "").replace(/^0/, "60");
-    const chat = digits.length > 8 ? `<p><a href="https://wa.me/${digits}" style="background:#0F5C3A;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Reply to the client on WhatsApp</a></p>` : "";
-    const alert = `<div style="font:15px/1.5 Arial,sans-serif;background:#F6C445;padding:16px 20px;max-width:600px"><b style="font-size:19px">URGENT: new job ${no}</b><br>Client: ${safe(c.name)}<br>Due: ${safe(due)}<br>Total: ${safe(q.total)}${q.open ? "<br><b>Some items need your price.</b>" : ""}</div>${chat}<p style="font:14px Arial,sans-serif">Replying to this email writes to the client. <a href="https://docs.google.com/spreadsheets/d/${SHEET}/edit">Open the job list</a></p>${quote}`;
+    const quote = `<div style="max-width:640px;font:15px/1.5 Arial,sans-serif;color:#17181A"><div style="background:#0F5C3A;color:#fff;padding:18px 22px"><b style="font-size:19px;color:#F6C445">Goldman Resources &amp; Management</b><br><span style="font-size:13px">SSM 202503306841 (003793119-T)</span></div><div style="padding:22px"><h1 style="font-size:23px;margin:0 0 14px">Quote ${no}</h1><p><b>Prepared for</b><br>${client}</p>${table(q.dates)}${table(q.rows)}<p style="font-size:19px;text-align:right"><b>Total: ${safe(q.total)}</b></p><p style="font-size:13px;color:#55564F">${q.notes.map(safe).join("<br>")}</p><p style="background:#FFF6E3;padding:12px 14px"><b>To accept:</b> reply to this email with your file and the words "I accept quote ${no}".</p><p style="font-size:13px;color:#55564F">Phone 016-474 1930, ${GOLDMAN}<br>No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah<br>${SITE}<br><br>You received this because this address was entered in the quote form on our website. If that was not you, please ignore it.</p></div></div>`;
+    const alert = `<div style="font:15px/1.5 Arial,sans-serif;background:#F6C445;padding:16px 20px;max-width:600px"><b style="font-size:19px">URGENT: new job ${no}</b><br>Client: ${safe(c.name)}<br>Due: ${safe(due)}<br>Phone: ${safe(c.phone || "not given")}<br>Email: ${safe(email)}<br>Total: ${safe(q.total)}${q.open ? "<br><b>Some items need your price.</b>" : ""}</div><p style="font:14px Arial,sans-serif">Replying to this email writes to the client. <a href="https://docs.google.com/spreadsheets/d/${SHEET}/edit">Open the job list</a></p>${quote}`;
 
     // One failed step must not stop the others.
     const result: Record<string, string> = { no };
@@ -61,10 +59,11 @@ const workflow = defineDurable({
     try {
       await ctx.step("alert-goldman", async () =>
         sdk.runAction({
-          appKey: "ZapierMailCLIAPI",
+          appKey: "GoogleMailV2CLIAPI",
           actionType: "write",
-          actionKey: "outbound",
-          inputs: { to: GOLDMAN, subject: `URGENT: new job ${no}, ${c.name}, ${q.total}`, body: alert, from_name: "Goldman website", reply_to: email },
+          actionKey: "message",
+          connection: "gmail",
+          inputs: { to: [GOLDMAN], subject: `URGENT: new job ${no}, ${c.name}, ${q.total}`, body: alert, body_type: "html", from_name: "Goldman website", reply_to: email },
         }),
       );
       result.alert = "sent";
@@ -72,10 +71,11 @@ const workflow = defineDurable({
     try {
       await ctx.step("email-quote-to-client", async () =>
         sdk.runAction({
-          appKey: "ZapierMailCLIAPI",
+          appKey: "GoogleMailV2CLIAPI",
           actionType: "write",
-          actionKey: "outbound",
-          inputs: { to: email, subject: `Your Goldman quote ${no}`, body: quote, from_name: "Goldman Resources & Management", reply_to: GOLDMAN },
+          actionKey: "message",
+          connection: "gmail",
+          inputs: { to: [email], subject: `Your Goldman quote ${no}`, body: quote, body_type: "html", from_name: "Goldman Resources & Management", reply_to: GOLDMAN },
         }),
       );
       result.client = "sent";

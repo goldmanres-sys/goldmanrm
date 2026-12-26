@@ -115,7 +115,7 @@ def quote_form():
 <div class="full qres" aria-live="polite"></div>
 <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="100"></label>
 <label class="full">Address<textarea name="address" autocomplete="street-address" maxlength="250" rows="3" required></textarea></label>
-<label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label><label>WhatsApp or phone<input name="phone" type="tel" minlength="8" required autocomplete="tel" maxlength="30"></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label><label>Phone<input name="phone" type="tel" minlength="8" required autocomplete="tel" maxlength="30"></label>
 <div hidden><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="full chk"><input type="checkbox" required><span>I agree that Goldman may use these details to prepare and send this quote, as set out in the <a href="{{root}}privacy/">Privacy Notice</a>. / Saya bersetuju dengan <a href="{{root}}privacy/#bm">Notis Privasi</a>.</span></label>
 <button class="btn g full" type="submit">Send my quote</button><div class="sent" role="status" tabindex="-1" hidden></div></form>'''
