@@ -45,8 +45,11 @@ function goldmanQuote(q, today) {
 // Instant quote form on the translation page.
 (() => {
   // Every quote goes to Goldman's Zapier job alert (see zapier-workflow.ts): urgent email to Goldman, quote to the client, row in the job list.
-  // Webhooks stop with Zapier's trial on 3 January 2027. After UNTIL the client's own email app is used, so no job is lost.
+  // Webhooks stop with Zapier's trial on 3 January 2027. After UNTIL, or if the hook fails, the job goes to the Google Form
+  // "Goldman website quotes", which two free Zaps read (see zapier-free-workflow.ts). If that fails too, the client's own email app is used.
   const HOOK = 'https://hooks.zapier.com/hooks/catch/29687785/C8Djwx15B5pbovfHV/', UNTIL = '2027-01-02';
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfoMaHOJXexefYxbWIhBpjv8BsVp2umX0u4ujZletNfEqLxKg/formResponse';
+  const ENTRY = { no: 1978163013, job: 2044154963, minutes: 213346839, turnaround: 480837460, from: 2095639349, to: 1752769978, words: 233329447, certified: 2081556355, start: 939759099, name: 96792451, company: 1949588678, address: 1956571384, email: 1536591321, phone: 415560907, total: 1158561154 };
   const f = document.querySelector('#instant form'); if (!f) return;
   const out = f.querySelector('.qres'), F = f.elements, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const now = new Date(), iso = n => new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + n)).toISOString().slice(0, 10), today = iso(0);
@@ -83,12 +86,14 @@ function goldmanQuote(q, today) {
       if (byHand) box.querySelector('a').href = mail; box.querySelector('button').onclick = () => printQuote(d);
     };
     const manual = () => tell(`Quote ${no} is ready.`, 'One more step: send it to us from your own email with the button below, and attach your file.', true);
-    if (today > UNTIL) return manual();
+    if (d.website) return manual(); // filled in only by robots
+    const sent = { ...d, no, total: q.total, certified: d.certified ? 'yes' : '' };
     const b = f.querySelector('[type=submit]'); b.disabled = true; tell(`Sending quote ${no}`, 'One moment.');
+    const hook = async () => { const r = await fetch(HOOK, { method: 'POST', keepalive: true, body: new URLSearchParams(sent) }); if (!r.ok) throw new Error(r.status); };
+    const form = () => fetch(FORM, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(Object.entries(ENTRY).map(([k, id]) => ['entry.' + id, sent[k]])) });
     try {
-      const r = await fetch(HOOK, { method: 'POST', keepalive: true, body: new URLSearchParams({ ...d, no, certified: d.certified ? 'yes' : '' }) });
-      if (!r.ok) throw new Error(r.status);
-      tell(`We have your request, quote ${no}.`, `Your quote is on its way to ${esc(d.email)}. Reply to that email with your file to start the job.`);
+      await (today > UNTIL ? form() : hook().catch(form));
+      tell(`We have your request, quote ${no}.`, `Your quote is on its way to ${esc(d.email)}. It can take up to 20 minutes. Reply to that email with your file to start the job.`);
     } catch (x) { manual(); }
     b.disabled = false;
   }
