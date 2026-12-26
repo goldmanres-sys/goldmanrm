@@ -32,9 +32,9 @@ SERVICES = [  # key, folder, name, icon, one line, the problem in the buyer's wo
  ('analytics', 'data-analytics/', 'Data analytics and BI', 'chart', 'Sales, finance and staff numbers in live Power BI dashboards.', 'I only see my numbers at month end.', 'Setup fee plus monthly plan'),
  ('systems', 'business-systems/', 'Business systems', 'app', 'Leave and claims apps, approvals, trackers and portals.', 'Approvals get lost in WhatsApp.', 'Fixed project fee'),
  ('translation', 'translation/', 'Translation and transcription', 'words', 'Legal, court and business documents, recordings and meetings.', 'A document is due in another language.', 'Written quote before work starts'),
- ('packaging', 'packaging/', 'Sustainable packaging', 'leaf', 'Cup carriers, boxes, bowls, cups, bags and cutlery.', 'We need to move away from plastic.', 'From 50 pieces, export FOB'),
+ ('packaging', 'packaging/', 'Sustainable packaging', 'leaf', 'Hot and cold cups, plates, trays, boxes, bags and cutlery.', 'We need to move away from plastic.', 'From 50 pieces, export FOB'),
 ]
-PACK = [('packaging/', 'Packaging range and prices', 'box', 'Every product, size and starting price.'), ('packaging/#system', 'The whole system', 'shield', 'Audit, SOP, packaging, take-back and rewards.'), ('packaging-process/', 'How it is made', 'leaf', 'From loose fibre to finished packaging, and back.'), ('packaging/#export', 'Export and wholesale', 'ship', 'Full and mixed containers, quoted FOB.'), ('packaging/#sample', 'Free sample pack', 'gift', 'Test the fit before you order.')]
+PACK = [('packaging/', 'Packaging overview', 'leaf', 'The range, prices, certificates and printing.'), ('product-range/', 'Full range and sizes', 'box', 'Hot cups, cold cups, straws, plates, boxes and more.'), ('packaging/#system', 'The whole system', 'shield', 'Audit, SOP, packaging, take-back and rewards.'), ('packaging-process/', 'How it is made', 'leaf', 'From loose fibre to finished packaging, and back.'), ('packaging/#export', 'Export and wholesale', 'ship', 'Full and mixed containers, quoted FOB.'), ('packaging/#sample', 'Free sample pack', 'gift', 'Test the fit before you order.')]
 COMPANY = [('journey/', 'Our story', 'road', 'From translation in 2017 to one team today.'), ('contact/', 'Contact', 'chat', 'WhatsApp, call, email or visit.')]
 
 def img(name, alt, sizes='100vw', eager=False, cls=''):
@@ -55,7 +55,7 @@ def nav(cur):
 <a class="logo" href="{{root}}"><img src="{{root}}assets/logo.webp" alt="Goldman Resources &amp; Management, home" width="119" height="50"></a>
 <nav aria-label="Main"><ul class="menu" id="menu">
 {grp("m-services", "Services", sv, cur in folders + ["services/"])}
-{grp("m-pack", "Packaging", PACK, cur in ("packaging/", "packaging-process/"))}
+{grp("m-pack", "Packaging", PACK, cur in ("packaging/", "product-range/", "packaging-process/"))}
 <li><a href="{{root}}journey/"{here("journey/")}{" class=here" if cur == "journey/" else ""}>Our story</a></li>
 <li><a href="{{root}}contact/"{here("contact/")}{" class=here" if cur == "contact/" else ""}>Contact</a></li>
 </ul></nav>
@@ -68,7 +68,7 @@ def foot():
     return f'''<footer class="foot"><div class="wrap"><div class="cols">
 <div><img src="{{root}}assets/logo.webp" alt="" width="160" height="67" loading="lazy"><p style="margin-top:18px;max-width:28em">HR, compliance, analytics, systems, translation and sustainable packaging for every kind of business in Malaysia.</p></div>
 <nav aria-label="Services"><h2>Services</h2><ul>{"".join(a(s[1], s[2]) for s in SERVICES)}</ul></nav>
-<nav aria-label="Company"><h2>Explore</h2><ul>{a("packaging-process/", "How packaging is made")}{a("packaging/#export", "Export and wholesale")}{a("packaging/#sample", "Free sample pack")}{a("journey/", "Our story")}{a("contact/", "Contact")}</ul></nav>
+<nav aria-label="Company"><h2>Explore</h2><ul>{a("product-range/", "Full range and sizes")}{a("packaging-process/", "How packaging is made")}{a("packaging/#export", "Export and wholesale")}{a("packaging/#sample", "Free sample pack")}{a("journey/", "Our story")}{a("contact/", "Contact")}</ul></nav>
 <div><h2>Talk to us</h2><ul><li><a href="{wa("Hi Goldman, I have a question.")}">WhatsApp 016-474 1930</a></li><li><a href="tel:+60164741930">Call +60 16-474 1930</a></li><li><a href="mailto:goldmanres@gmail.com">goldmanres@gmail.com</a></li><li><a href="https://www.instagram.com/goldmanresources/">Instagram @goldmanresources</a></li></ul><p style="margin-top:10px">Monday to Saturday, 9am to 6pm</p></div>
 </div><div class="base"><span>© 2026 Goldman Resources &amp; Management, SSM 202503306841 (003793119-T)</span><a href="{{root}}terms/">Terms of sale</a><a href="{{root}}privacy/">Privacy notice</a><address>No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah</address></div></div></footer>'''
 
@@ -80,7 +80,7 @@ def head(t, l='', id=''): return f'<div class="head"><h2>{t}</h2>' + (f'<p class
 def sec(id, body, cls=''): return f'<section class="sec {cls}" id="{id}"><div class="wrap">{body}</div></section>\n'
 def faq(rows, cls='tint'): return sec('faq', '<div class="faq"><div><h2>Questions buyers ask</h2><p class="small" style="margin-top:16px">Not here? <a href="' + wa('Hi Goldman, I have a question.') + '">Ask us on WhatsApp</a>.</p></div><div>' + ''.join(f'<details name="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in rows) + '</div></div>', cls)
 def related(keys, title='Works well together'):
-    m = {s[0]: (s[1], s[2], s[3], s[4]) for s in SERVICES} | {'process': PACK[1], 'story': COMPANY[0], 'contact': COMPANY[1], 'export': PACK[2], 'sample': PACK[3]}
+    m = {s[0]: (s[1], s[2], s[3], s[4]) for s in SERVICES} | {'process': next(x for x in PACK if x[0]=='packaging-process/'), 'story': COMPANY[0], 'contact': COMPANY[1], 'export': next(x for x in PACK if 'export' in x[0]), 'sample': next(x for x in PACK if 'sample' in x[0])}
     return sec('next', f'<div class="head"><h2>{title}</h2></div><ul class="next">' + ''.join(f'<li><a href="{{root}}{u}"><i class="ic">{icon(i)}</i><div><h3>{n}</h3><p>{d}</p></div></a></li>' for u, n, i, d in (m[k] for k in keys)) + '</ul>')
 def cta(t='Tell us what is slowing you down.', l='A free 30-minute call, then a clear written proposal. No obligation.', b='Book a free call', msg=None, key=''):
     return f'<section class="sec dark" id="start-now"><div class="wrap"><h2 style="max-width:16em">{t}</h2><p class="lead">{l}</p><div class="btns"><a class="btn" href="{wa(msg) if msg else CALL}">{b}</a><a class="btn line" href="{{root}}contact/{"?service=" + key if key else ""}">Send an enquiry</a></div></div></section>\n'
