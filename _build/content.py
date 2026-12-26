@@ -4,7 +4,7 @@ from products import SPEC, RANGE, CATALOG, TAGS, GROUPTAG, LABEL, FEATURES, VIEW
 NOTLAW = 'Goldman is not a law firm. We do not give legal advice or opinions, draft legal documents for your specific circumstances, or represent you in any court or tribunal. When a matter needs legal advice, we tell you, so you can consult a lawyer of your choice.'
 LAWQ = ('Does Goldman give legal advice?', 'No. Goldman is not a law firm. We provide administrative and operational support. When a matter needs legal advice we tell you, so you can consult a lawyer of your choice.')
 def service(name, desc, path, **k): return {"@type": "Service", "name": name, "description": desc, "url": BASE + path, "provider": {"@id": BASE + "#business"}, "areaServed": "Malaysia", **k}
-AI = 'Pictures are serving suggestions, illustrated with AI from our range. Order a free sample to check the exact shape, size and finish.'
+AI = 'Pictures are serving suggestions. Order a free sample to check the exact shape, size and finish.'
 
 def cards():
     return '<ul class="svc">' + ''.join(f'<li><a href="{{root}}{u}"><i class="ic">{icon(i)}</i><p class="q">"{q}"</p><h3>{n}</h3><p>{d}</p><p class="from">{f}</p>{go("See how it works")}</a></li>' for _, u, n, i, d, q, f in SERVICES) + '</ul>'
