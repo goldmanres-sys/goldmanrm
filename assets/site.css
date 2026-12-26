@@ -141,3 +141,4 @@ html:not(.js) .top{height:auto;position:static}html:not(.js) .top .in,html:not(.
 .langs{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0}.langs li{background:#0F5C3A;color:#fff;border-radius:30px;padding:9px 20px;font-weight:650}.langs li:last-child{background:#F6C445;color:#17181A}
 
 .tw + .tw{margin-top:44px}
+[data-if][hidden],.wopt[hidden]{display:none}.qres{background:var(--cream);border-radius:16px;padding:20px 22px}.qres>p{margin:0}.qrows{list-style:none;margin:0;padding:0}.qrows li,.qtotal,.qres dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid #DCCB9F}.qrows small{display:block;color:var(--soft)}.qrows b,.qtotal b,.qres dd{text-align:right}.qres .qtotal{font-size:21px;align-items:baseline}.qres dl{margin:0;font-size:15px}.qres dt{color:var(--soft)}.qres dd{margin:0;font-weight:650}.qres .small{margin-top:12px}.sent[hidden]{display:none}

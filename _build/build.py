@@ -144,7 +144,7 @@ def page(path, title, desc, body, crumb=(), faqs=(), ld=(), css='', script='', i
 </html>
 '''
     import hashlib
-    ver = hashlib.md5(b''.join(open(f, 'rb').read() for f in ('assets/site.css', 'assets/site.js', 'assets/range.js', 'assets/intro.css', 'intro/intro.min.js'))).hexdigest()[:8]
+    ver = hashlib.md5(b''.join(open(f, 'rb').read() for f in ('assets/site.css', 'assets/site.js', 'assets/range.js', 'assets/quote.js', 'assets/intro.css', 'intro/intro.min.js'))).hexdigest()[:8]
     out = out.replace('{root}', root or './').replace('href="./#', 'href="#').replace('VER', ver)
     f = path + 'index.html' if path.endswith('/') or not path else path
     if os.path.dirname(f): os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -154,6 +154,10 @@ DONE = []
 
 if __name__ == '__main__':
     import build, content
+    # The quote rules are shared by the website form and the Gmail script (copy Code.gs into script.google.com)
+    core = open('_build/quote/core.js').read()
+    open('assets/quote.js', 'w').write(core + open('_build/quote/ui.js').read())
+    open('_build/quote/Code.gs', 'w').write(core + '\nconst OPTIONS = ' + json.dumps(content.QUOTE) + ';\n' + open('_build/quote/mail.js').read())
     content.make()
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{DATE}</lastmod></url>\n' for p in [d[0] for d in build.DONE] + ['links/']) + '</urlset>\n')
     json.dump(build.DONE, open('/tmp/pages.json', 'w'))
