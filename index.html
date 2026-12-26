@@ -107,7 +107,7 @@ textarea{min-height:96px}
 @media(max-width:640px){.range{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .gallery figure{margin:0}
-.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .gallery figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.spec{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}}
@@ -244,11 +244,12 @@ section[id],header[id]{scroll-margin-top:90px}
   <div class="wrap">
     <h2>Made for real service</h2>
     <div class="gallery">
-      <figure><img src="photos/life-coffee.jpg" alt="Four coffees in a 4-cup pulp carrier"><figcaption>4-cup carrier, cafe takeaway</figcaption></figure>
-      <figure><img src="photos/life-meal.jpg" alt="Burgers and two drinks on a food and cup tray"><figcaption>Food and 2-cup tray, meal combos</figcaption></figure>
-      <figure><img src="photos/life-punnet.jpg" alt="Strawberries in a pulp punnet"><figcaption>Produce punnet, fresh fruit</figcaption></figure>
-      <figure><img src="photos/life-cafe.jpg" alt="Coffees in a 2-cup carrier on a cafe counter"><figcaption>2-cup carrier, counter pickup</figcaption></figure>
+      <figure><img src="photos/scene-coffee.jpg" alt="Four takeaway coffees in a 4-cup pulp carrier on a cafe counter" width="1200" height="897" loading="lazy"><figcaption>4-cup carrier, cafe takeaway</figcaption></figure>
+      <figure><img src="photos/scene-meal.jpg" alt="Nasi lemak and two lidded cups on a food and cup tray" width="1200" height="897" loading="lazy"><figcaption>Food and 2-cup tray, meal combos</figcaption></figure>
+      <figure><img src="photos/scene-punnet.jpg" alt="Tomatoes, mushrooms and strawberries in pulp punnets" width="1200" height="897" loading="lazy"><figcaption>Produce punnets, fresh fruit and mushrooms</figcaption></figure>
+      <figure><img src="photos/scene-cafe.jpg" alt="Two coffees in a detachable 2-cup carrier on a pickup counter" width="1200" height="897" loading="lazy"><figcaption>2-cup carrier, counter pickup</figcaption></figure>
     </div>
+    <p style="color:var(--soft);font-size:14px;margin-top:14px">Serving suggestions, illustrated with AI. See the product photos above for exact shapes.</p>
   </div>
 </section>
 
