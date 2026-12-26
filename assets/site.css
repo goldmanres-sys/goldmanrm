@@ -117,9 +117,9 @@ html:not(.js) .top{height:auto;position:static}html:not(.js) .top .in,html:not(.
 [hidden]{display:none!important}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;top:150px}.gal figure{margin:0}.gal figure:first-child{grid-column:1/-1}
 .gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;transition:transform .35s}
-.open{display:block;width:100%;padding:0;border:0;background:none;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative}.open:hover img{transform:scale(1.05)}
-.open::after{content:"Tap to zoom";position:absolute;right:10px;bottom:10px;background:#0a2c1de6;color:#fff;border-radius:20px;padding:4px 12px;font-weight:600;font-size:14px;font-family:inherit}.gal figure+figure .open::after{display:none}
-.open:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.shot{display:block;width:100%;padding:0;border:0;background:none;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative}.shot:hover img{transform:scale(1.05)}
+.shot::after{content:"Tap to zoom";position:absolute;right:10px;bottom:10px;background:#0a2c1de6;color:#fff;border-radius:20px;padding:4px 12px;font-weight:600;font-size:14px;font-family:inherit}.gal figure+figure .shot::after{display:none}
+.shot:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 .finder{background:#fff;border-block:1px solid var(--line);padding:22px var(--pad)}.finder .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 18px;border-radius:30px;border:1.5px solid #0F5C3A;background:#fff;color:#0F5C3A;font-weight:650;font-size:16px;font-family:inherit;cursor:pointer}.chip[aria-pressed=true]{background:#0F5C3A;color:#fff}
 .find{flex:1 1 260px;font-size:15px;font-weight:650;display:grid;gap:6px}.find input{min-height:44px;border:1.5px solid #8a7a52;border-radius:12px;padding:8px 14px;font-size:16px;font-family:inherit;background:#fff;width:100%}.found{flex-basis:100%;margin:0}.found:empty{display:none}
