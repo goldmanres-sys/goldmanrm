@@ -38,7 +38,7 @@
   const setZoom = (on, x = .5, y = .5) => { pan.classList.toggle('in', on); zoom.textContent = on ? 'Zoom out' : 'Zoom in'; if (on) { pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * x; pan.scrollTop = (pan.scrollHeight - pan.clientHeight) * y; } };
   const show = i => { at = (i + shots.length) % shots.length; setZoom(false); big.src = shots[at].src; big.alt = shots[at].alt; if (!big.isConnected) pan.append(big); cap.textContent = shots[at].alt.replace(', serving suggestion', '') + ' (' + (at + 1) + ' of ' + shots.length + ')'; };
   shots.forEach((im, i) => {
-    const b = button('open'); im.replaceWith(b); b.append(im); b.setAttribute('aria-label', 'Enlarge picture: ' + im.alt.replace(', serving suggestion', ''));
+    const b = button('shot'); im.replaceWith(b); b.append(im); b.setAttribute('aria-label', 'Enlarge picture: ' + im.alt.replace(', serving suggestion', ''));
     b.addEventListener('click', () => { show(i); view.showModal(); });
   });
   prev.addEventListener('click', () => show(at - 1)); next.addEventListener('click', () => show(at + 1)); close.addEventListener('click', () => view.close());

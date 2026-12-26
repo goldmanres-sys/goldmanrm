@@ -5,13 +5,16 @@
   const wide = matchMedia('(min-width:981px)');
   const shut = except => groups.forEach(g => { if (g !== except) { g.classList.remove('open'); $('button', g).setAttribute('aria-expanded', 'false'); } });
   const drawer = on => { top.classList.toggle('menuopen', on); burger.setAttribute('aria-expanded', on); burger.lastElementChild.textContent = on ? 'Close' : 'Menu'; document.documentElement.style.overflow = on ? 'hidden' : ''; shut(); if (on && groups[0]) { groups[0].classList.add('open'); $('button', groups[0]).setAttribute('aria-expanded', 'true'); } };
+  // One timer for the whole menu, so moving between two items can never close the one you moved to
+  let timer, byHover = null;
+  const open = g => { clearTimeout(timer); shut(g); if (g) { g.classList.add('open'); $('button', g).setAttribute('aria-expanded', 'true'); } };
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
   groups.forEach(g => {
-    const b = $('button', g); let timer;
-    const set = on => { shut(g); g.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
-    b.addEventListener('click', e => set(e.detail && wide.matches && g.dataset.hover ? true : !g.classList.contains('open')));
-    g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(timer); timer = setTimeout(() => { g.dataset.hover = 1; set(true); }, 90); } });
-    g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(timer); timer = setTimeout(() => { delete g.dataset.hover; set(false); }, 220); } });
-    g.addEventListener('focusout', e => { if (wide.matches && e.relatedTarget && !g.contains(e.relatedTarget)) set(false); });
+    const b = $('button', g);
+    b.addEventListener('click', () => { const keep = byHover === g; byHover = null; open(g.classList.contains('open') && !keep ? null : g); });
+    g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches) { if (g.classList.contains('open')) clearTimeout(timer); else later(() => { byHover = g; open(g); }, 90); } });
+    g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && wide.matches) later(() => { byHover = null; open(null); }, 260); });
+    g.addEventListener('focusout', e => { if (wide.matches && e.relatedTarget && !g.contains(e.relatedTarget) && g.classList.contains('open')) open(null); });
   });
   burger.addEventListener('click', () => drawer(!top.classList.contains('menuopen')));
   document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const g = $('.menu > .open'); if (g && wide.matches) { shut(); $('button', g).focus(); } else if (top.classList.contains('menuopen')) { drawer(false); burger.focus(); } });
