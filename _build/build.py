@@ -142,7 +142,7 @@ def page(path, title, desc, body, crumb=(), faqs=(), ld=(), css='', script='', i
 </html>
 '''
     import hashlib
-    ver = hashlib.md5(b''.join(open(f, 'rb').read() for f in ('assets/site.css', 'assets/site.js', 'assets/intro.css', 'intro/intro.min.js'))).hexdigest()[:8]
+    ver = hashlib.md5(b''.join(open(f, 'rb').read() for f in ('assets/site.css', 'assets/site.js', 'assets/range.js', 'assets/intro.css', 'intro/intro.min.js'))).hexdigest()[:8]
     out = out.replace('{root}', root or './').replace('href="./#', 'href="#').replace('VER', ver)
     f = path + 'index.html' if path.endswith('/') or not path else path
     if os.path.dirname(f): os.makedirs(os.path.dirname(f), exist_ok=True)
