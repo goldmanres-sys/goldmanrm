@@ -1,0 +1,21 @@
+/* 3D introduction */
+.intro{position:relative;height:calc(100vh - 76px);height:calc(100svh - 76px);min-height:560px;max-height:900px;overflow:hidden;color:#fff;background:radial-gradient(900px 620px at 72% 45%,#1E8A55cc,transparent 65%),radial-gradient(700px 500px at 100% 0,#F6C44540,transparent 60%),linear-gradient(150deg,#0F5C3A,#0d2419 60%,#17181A)}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.icaps{position:absolute;left:max(5vw,16px);top:0;bottom:96px;width:min(40%,470px);pointer-events:none;display:grid;align-items:center}
+.icap{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .6s,visibility 0s .45s}
+.icap.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .15s,transform .7s .15s}
+.icap b{display:block;color:#F6C445;font-size:clamp(18px,2vw,24px);font-weight:800;margin-bottom:8px}
+.icap strong{display:block;font-size:clamp(30px,4.3vw,58px);line-height:1.07;letter-spacing:-.03em;font-weight:900}
+.icap span{display:block;font-size:clamp(16px,1.5vw,19px);line-height:1.5;margin-top:14px;color:#F2EFE6}
+.ibar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:26px;display:flex;align-items:center;gap:14px}
+.idots{display:flex;gap:6px;flex:1;max-width:420px}
+.idots button{flex:1;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.idots button::before,.idots button::after{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:#ffffff45}
+.idots button::after{background:#F6C445;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.ibtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:30px;border:1.5px solid #ffffff90;background:#0d241999;color:#fff;font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ibtn.go{background:#F6C445;border-color:#F6C445;color:#17181A;margin-left:auto}
+.idots button:focus-visible,.ibtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.intro.flat canvas,.intro.flat .idots,.intro.flat #introPlay{display:none}
+.intro.flat::after{content:"";position:absolute;right:8%;top:14%;width:36%;height:64%;background:url(../brand/toolkit/logo/goldman-mark-gold-gradient.svg) center/contain no-repeat}
+@media(max-width:860px){.intro{height:calc(100svh - 66px);min-height:540px;max-height:760px}.icaps{right:16px;width:auto;top:auto;bottom:88px;align-items:end}.icap strong{font-size:clamp(27px,7.6vw,38px)}.icap span{margin-top:8px}.ibar{bottom:18px;gap:10px}.ibtn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.icap,.icap.on{transition:none;transform:none}}

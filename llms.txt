@@ -1,0 +1,30 @@
+# Goldman Resources & Management
+
+> Malaysian business services company. HR and payroll, compliance support, data analytics, business systems, translation and transcription, and sustainable food packaging. Based in Sungai Petani, Kedah. Began in Georgetown, Penang in 2017.
+
+## Services
+- [HR and payroll](https://goldmanres-sys.github.io/goldmanrm/hr-compliance/): Payroll, EPF, SOCSO, EIS, PCB, leave and staff records. From RM15 per headcount a month.
+- [Compliance support](https://goldmanres-sys.github.io/goldmanrm/compliance-support/): Filing calendars, checklist audits, PDPA measures and SOPs. In HR Complete, or quoted alone.
+- [Data analytics and BI](https://goldmanres-sys.github.io/goldmanrm/data-analytics/): Sales, finance and staff numbers in live Power BI dashboards. Setup fee plus monthly plan.
+- [Business systems](https://goldmanres-sys.github.io/goldmanrm/business-systems/): Leave and claims apps, approvals, trackers and portals. Fixed project fee.
+- [Translation and transcription](https://goldmanres-sys.github.io/goldmanrm/translation/): Legal, court and business documents, recordings and meetings. Written quote before work starts.
+- [Sustainable packaging](https://goldmanres-sys.github.io/goldmanrm/packaging/): Cup carriers, boxes, bowls, cups, bags and cutlery. From 50 pieces, export FOB.
+
+## Facts
+- HR Essentials: from RM15 per headcount a month, excluding SST. A monthly minimum may apply to very small teams.
+- Packaging: trial orders from 50 pieces, free samples, export quoted FOB from Malaysian ports.
+- First call: free, 30 minutes.
+- Goldman is not a law firm and does not give legal advice.
+
+## Contact
+- WhatsApp or phone: +60 16-474 1930
+- Email: goldmanres@gmail.com
+- Address: No. 108 (2nd Floor), Lengkok Cempaka 1, Bandar Amanjaya, 08000 Sungai Petani, Kedah, Malaysia
+- Hours: Monday to Saturday, 9am to 6pm (Malaysia time)
+- Registration: SSM 202503306841 (003793119-T)
+
+## More pages
+- [All services](https://goldmanres-sys.github.io/goldmanrm/services/)
+- [How packaging is made](https://goldmanres-sys.github.io/goldmanrm/packaging-process/)
+- [Our story](https://goldmanres-sys.github.io/goldmanrm/journey/)
+- [Contact](https://goldmanres-sys.github.io/goldmanrm/contact/)

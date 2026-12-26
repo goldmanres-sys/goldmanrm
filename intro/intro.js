@@ -176,7 +176,8 @@ export function boot() {
 
   // Playback
   const btn = document.getElementById('introPlay'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let t = still ? END : 0, idle = 0, playing = !still, seen = true, lastT = 0, raf = 0;
+  let seenIt = false; try { seenIt = !!sessionStorage.goldmanIntro; sessionStorage.goldmanIntro = 1; } catch {} // plays once per visit
+  let t = still || seenIt ? END : 0, idle = 0, playing = !still, seen = true, lastT = 0, raf = 0;
   const label = () => { const e = t >= END; btn.textContent = e && !playing || e ? 'Replay' : playing ? 'Pause' : 'Play'; };
   const loop = now => { raf = 0; const dt = Math.min(.05, (now - lastT) / 1000 || 0); lastT = now; if (playing) { t = Math.min(END, t + dt); if (t >= START[5]) idle += dt; if (idle > 24) playing = false; } if (!grab) drag *= .94; spin += drag * (grab ? 0 : 1); render(t, idle); label(); if (seen && !document.hidden && (playing || Math.abs(drag) > .0005 || grab)) kick(); };
   const kick = () => { if (!raf) { raf = requestAnimationFrame(loop); } };
