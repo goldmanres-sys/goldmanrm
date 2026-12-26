@@ -8,11 +8,12 @@
 - [Data analytics and BI](https://goldmanres-sys.github.io/goldmanrm/data-analytics/): Sales, finance and staff numbers in live Power BI dashboards. Setup fee plus monthly plan.
 - [Business systems](https://goldmanres-sys.github.io/goldmanrm/business-systems/): Leave and claims apps, approvals, trackers and portals. Fixed project fee.
 - [Translation and transcription](https://goldmanres-sys.github.io/goldmanrm/translation/): Legal, court and business documents, recordings and meetings. Written quote before work starts.
-- [Sustainable packaging](https://goldmanres-sys.github.io/goldmanrm/packaging/): Cup carriers, boxes, bowls, cups, bags and cutlery. From 50 pieces, export FOB.
+- [Sustainable packaging](https://goldmanres-sys.github.io/goldmanrm/packaging/): Hot and cold cups, plates, trays, boxes, bags and cutlery. From 50 pieces, export FOB.
 
 ## Facts
 - HR Essentials: from RM15 per headcount a month, excluding SST. A monthly minimum may apply to very small teams.
 - Packaging: trial orders from 50 pieces, free samples, export quoted FOB from Malaysian ports.
+- Dry molded fibre packaging: compostable in 60 to 90 days (commercial composting), FDA, EU and FSC. Wooden items are 100% compostable. Aluminium is not compostable.
 - First call: free, 30 minutes.
 - Goldman is not a law firm and does not give legal advice.
 
@@ -25,6 +26,7 @@
 
 ## More pages
 - [All services](https://goldmanres-sys.github.io/goldmanrm/services/)
+- [Full packaging range and sizes](https://goldmanres-sys.github.io/goldmanrm/product-range/)
 - [How packaging is made](https://goldmanres-sys.github.io/goldmanrm/packaging-process/)
 - [Our story](https://goldmanres-sys.github.io/goldmanrm/journey/)
 - [Contact](https://goldmanres-sys.github.io/goldmanrm/contact/)
