@@ -6,7 +6,7 @@ import html, json, os, re, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(__file__))
 BASE = 'https://goldmanres-sys.github.io/goldmanrm/'
-DATE = '2026-12-26'
+DATE = '2026-12-28'
 ICON = {
  'people': '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.9.8 3 2.7 3 5.6"/>',
  'shield': '<path d="M12 3l7 2.6v5.2c0 4.6-2.9 8.2-7 10.2-4.1-2-7-5.6-7-10.2V5.6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
@@ -68,7 +68,7 @@ def nav(cur):
 def foot():
     a = lambda u, n: f'<li><a href="{{root}}{u}">{n}</a></li>'
     return f'''<footer class="foot"><div class="wrap"><div class="cols">
-<div><img src="{{root}}assets/logo.webp" alt="" width="160" height="67" loading="lazy"><p style="margin-top:18px;max-width:28em">HR, compliance, analytics, systems, social media, translation, subtitles and sustainable packaging for every kind of business in Malaysia.</p></div>
+<div><img src="{{root}}assets/logo.webp" alt="" width="160" height="67" loading="lazy"><p style="margin-top:18px;max-width:28em">Business support and sustainable packaging, for every kind of business in Malaysia.</p></div>
 <nav aria-label="Services"><h2>Services</h2><ul>{"".join(a(s[1], s[2]) for s in SERVICES)}</ul></nav>
 <nav aria-label="Company"><h2>Explore</h2><ul>{a("product-range/", "Full range and sizes")}{a("packaging-process/", "How packaging is made")}{a("packaging/#export", "Export and wholesale")}{a("packaging/#sample", "Free sample pack")}{a("journey/", "Our story")}{a("contact/", "Contact")}</ul></nav>
 <div><h2>Talk to us</h2><ul><li><a href="{wa("Hi Goldman, I have a question.")}">WhatsApp 016-474 1930</a></li><li><a href="tel:+60164741930">Call +60 16-474 1930</a></li><li><a href="mailto:goldmanres@gmail.com">goldmanres@gmail.com</a></li><li><a href="https://www.instagram.com/goldmanresources/">Instagram @goldmanresources</a></li></ul><p style="margin-top:10px">Monday to Saturday, 9am to 6pm</p></div>
@@ -77,19 +77,27 @@ def foot():
 def go(t): return f'<span class="go">{t}{icon("arrow")}</span>'
 def steps(rows, cls=''): return f'<ol class="steps {cls}">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in rows) + '</ol>'
 def cells(rows, cls='', h='h3'): return f'<div class="cells {cls}">' + ''.join(f'<div><{h}>{a}</{h}><p>{b}</p></div>' for a, b in rows) + '</div>'
+def tiles(rows, cls=''): return f'<div class="tiles {cls}">' + ''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a, b in rows) + '</div>'
+SEEN = []
+def pick(rows, label, cls=''):
+    """Tap a choice, see one answer. rows: (button text, panel html). Without scripts every panel shows."""
+    SEEN.append(1); n = len(SEEN)
+    return f'<div class="pick {cls}"><div class="tabs" role="tablist" aria-label="{label}">' + ''.join(f'<button type="button" role="tab" id="t{n}-{i}" aria-controls="p{n}-{i}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{a}</button>' for i, (a, b) in enumerate(rows)) + '</div>' + (lambda x: f'<div>{x}</div>' if 'say' in cls else x)(''.join(f'<div class="pane{" on" if i == 0 else ""}" role="tabpanel" id="p{n}-{i}" aria-labelledby="t{n}-{i}">{b}</div>' for i, (a, b) in enumerate(rows))) + '</div>'
+def fold(t, body): return f'<details class="fold"><summary>{t}</summary>{body}</details>'
 def tick(rows): return '<ul class="tick">' + ''.join(f'<li>{r}</li>' for r in rows) + '</ul>'
 def head(t, l='', id=''): return f'<div class="head"><h2>{t}</h2>' + (f'<p class="lead">{l}</p>' if l else '') + '</div>'
 def sec(id, body, cls=''): return f'<section class="sec {cls}" id="{id}"><div class="wrap">{body}</div></section>\n'
-def faq(rows, cls='tint'): return sec('faq', '<div class="faq"><div><h2>Questions buyers ask</h2><p class="small" style="margin-top:16px">Not here? <a href="' + wa('Hi Goldman, I have a question.') + '">Ask us on WhatsApp</a>.</p></div><div>' + ''.join(f'<details name="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in rows) + '</div></div>', cls)
+def faq(rows, cls='tint'): return sec('faq', '<div class="faq"><div><h2>Quick answers</h2><p class="small" style="margin-top:16px">Not here? <a href="' + wa('Hi Goldman, I have a question.') + '">Ask us on WhatsApp</a>.</p></div><div>' + ''.join(f'<details name="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in rows) + '</div></div>', cls)
 def related(keys, title='Works well together'):
     m = {s[0]: (s[1], s[2], s[3], s[4]) for s in SERVICES} | {'process': next(x for x in PACK if x[0]=='packaging-process/'), 'story': COMPANY[0], 'contact': COMPANY[1], 'export': next(x for x in PACK if 'export' in x[0]), 'sample': next(x for x in PACK if 'sample' in x[0])}
     return sec('next', f'<div class="head"><h2>{title}</h2></div><ul class="next">' + ''.join(f'<li><a href="{{root}}{u}"><i class="ic">{icon(i)}</i><div><h3>{n}</h3><p>{d}</p></div></a></li>' for u, n, i, d in (m[k] for k in keys)) + '</ul>')
-def cta(t='Tell us what is slowing you down.', l='A free 30-minute call, then a clear written proposal. No obligation.', b='Book a free call', msg=None, key=''):
+def cta(t='Tell us what is slowing you down.', l='Free 30-minute call. Clear written price.', b='Book a free call', msg=None, key=''):
     return f'<section class="sec dark" id="start-now"><div class="wrap"><h2 style="max-width:16em">{t}</h2><p class="lead">{l}</p><div class="btns"><a class="btn" href="{wa(msg) if msg else CALL}">{b}</a><a class="btn line" href="{{root}}contact/{"?service=" + key if key else ""}">Send an enquiry</a></div></div></section>\n'
-def hero(crumb, h1, lead, btns, glance='', extra=''):
+def hero(crumb, h1, lead, btns, glance='', show=''):
     c = '<nav aria-label="Breadcrumb"><ol class="crumb"><li><a href="{root}">Home</a></li>' + ''.join(f'<li><a href="{{root}}{u}">{n}</a></li>' if u else f'<li aria-current="page">{n}</li>' for u, n in crumb) + '</ol></nav>'
-    g = '<dl class="glance">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in glance) + '</dl>' if isinstance(glance, list) else glance
-    return f'<div class="hero"><div class="wrap">{c}<div class="grid"><div><h1>{h1}</h1><p class="lead" style="color:#E4EBE6">{lead}</p><div class="btns">{"".join(btns)}</div>{extra}</div>{g}</div></div></div>\n'
+    facts = '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in glance) + '</dl>' if show and glance else ''
+    g = show if show else '<dl class="glance">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in glance) + '</dl>' if isinstance(glance, list) else glance
+    return f'<div class="hero"><div class="wrap">{c}<div class="grid"><div><h1>{h1}</h1><p class="lead" style="color:#E4EBE6">{lead}</p><div class="btns">{"".join(btns)}</div></div>{g}</div>{facts}</div></div>\n'
 btn = lambda t, u, c='': f'<a class="btn {c}" href="{u}">{t}</a>'
 def toc(rows): return '<div class="toc"><nav aria-label="On this page"><ul>' + ''.join(f'<li><a href="#{a}">{b}</a></li>' for a, b in rows) + '</ul></nav></div>\n'
 
