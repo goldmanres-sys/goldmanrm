@@ -22,7 +22,7 @@
   const apply = () => {
     const words = box.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
     rows.forEach(o => { const on = (!want || o.row.dataset.t === want) && words.every(w => /^\d/.test(w) ? new RegExp('(^|[^\\d.,])' + w.replace(/[^\w]/g, '\\$&') + '(?![\\d])').test(o.text) : o.text.includes(w)); o.row.hidden = !on; n += on; });
-    fams.forEach(f => { f.hidden = !$('.sizes > div:not([hidden])', f); });
+    fams.forEach(f => { f.hidden = !$('.sizes > div:not([hidden])', f); $('.fam details', f).open = !!(want || words.length); });
     status.textContent = want || words.length ? (n ? n + ' product line' + (n > 1 ? 's' : '') + ' found' : 'Nothing found. Ask us on WhatsApp and we will check for you.') : '';
   };
   box.addEventListener('input', apply);

@@ -32,6 +32,38 @@
   const dock = $('.dock');
   if (dock) { const near = new Set(), show = () => dock.classList.toggle('on', scrollY > innerHeight * .7 && !near.size); new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); show(); }).observe($('.foot')); $$('form').forEach(f => new IntersectionObserver(es => { es[0].isIntersecting ? near.add(f) : near.delete(f); show(); }).observe(f)); addEventListener('scroll', show, {passive: true}); }
 
+  // Animated drawings: play once when seen, then wait for a tap
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  $$('.scene').forEach(s => {
+    const fr = $$('.f', s), caps = $$('.caps button', s), notes = $$('.sn', s), play = $('.play', s); let at = 0, timer, done = false;
+    const show = i => { at = i; fr.forEach(f => f.classList.remove('on')); void s.offsetWidth; fr[i].classList.add('on'); caps.forEach((c, n) => c.setAttribute('aria-pressed', n === i)); notes.forEach((c, n) => c.classList.toggle('on', n === i)); };
+    const label = t => { if (play) { play.hidden = false; play.classList.toggle('on', t === 'Pause'); play.setAttribute('aria-label', t + ' the animation'); } };
+    const stop = () => { clearInterval(timer); timer = 0; label('Play'); };
+    const run = () => { clearInterval(timer); done = true; show(0); label('Pause'); timer = setInterval(() => { if (at + 1 < fr.length) show(at + 1); else stop(); }, 3200); };
+    caps.forEach((c, i) => c.addEventListener('click', () => { done = true; stop(); show(i); }));
+    if (!play) return;
+    play.addEventListener('click', () => timer ? stop() : run());
+    if (calm.matches) return label('Play');
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!done) run(); } else if (timer) { stop(); done = false; } }, {threshold: .5}).observe($('.stage', s));
+  });
+
+  // Pickers: one choice, one short answer
+  $$('.pick').forEach(p => {
+    const tabs = $$('[role=tab]', p), panes = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    const pick = i => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panes[n].classList.toggle('on', n === i); }); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { pick(i); if (panes[i].getBoundingClientRect().bottom > innerHeight || panes[i].getBoundingClientRect().top < 0) panes[i].scrollIntoView({block: innerWidth < 801 ? 'start' : 'nearest', behavior: calm.matches ? 'auto' : 'smooth'}); });
+      t.addEventListener('keydown', e => { const n = {ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1}[e.key]; if (n === undefined) return; e.preventDefault(); const j = (n + tabs.length) % tabs.length; pick(j); tabs[j].focus(); });
+    });
+  });
+
+  // HR price slider
+  $$('.calc').forEach(c => {
+    const r = $('input', c), out = $('output', c), n = $('b', c), a = $('a', c);
+    const set = () => { n.textContent = r.value; out.textContent = 'From RM' + (r.value * 15).toLocaleString('en-MY') + ' a month'; a.href = 'https://wa.me/60164741930?text=' + encodeURIComponent('Hi Goldman, please quote HR and payroll for ' + r.value + ' staff.'); };
+    r.addEventListener('input', set); set();
+  });
+
   // Forms write a WhatsApp message (or an email) that the visitor sends
   $$('form[data-intro]').forEach(f => {
     const pick = new URLSearchParams(location.search).get('service'), sel = f.elements.service; if (pick && sel) { const o = [...sel.options].find(o => o.dataset.k === pick); if (o) sel.value = o.value; }
